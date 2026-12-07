@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Data Dictionary</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 </head>
@@ -15,22 +16,22 @@
     <a href="segmentation.html">Segmentation</a>
     <a href="transport_cost_model.html">Transport Cost</a>
     <a href="trade_flow_model.html">Trade Flow</a>
-    <a href="forecast_simulation.html">Forecast</a>
+    <a href="forecast_simulation.html">Forecast Simulation</a>
     <a href="data_panel_overview.html" aria-current="page">Data</a>
-  <a href="about_research.html">About the Research</a></div></nav>
+    <a href="about_research.html">About the Research</a>
+  </div>
+</nav>
 
 <header>
   <h1>Data Dictionary</h1>
-  <p>Definitions and metadata for variables used across the master thesis dashboard.</p>
+  <p>Definitions and metadata for the published bilateral panel.</p>
 </header>
 
 <main>
   <section aria-labelledby="introduction-heading">
     <h2 id="introduction-heading">Introduction</h2>
     <p class="meta">
-      This data dictionary documents the variables used throughout the research dashboard.
-      It provides a reusable reference for descriptions, units, sources, transformations,
-      and the dashboard modules in which each variable is used.
+      This dictionary covers all columns in the <a href="data_panel_overview.html">published bilateral panel</a>, including the unnamed export index. Thesis Sections 3.2–3.3, Table 3-1 and Equation 3-1 describe the source inventory and annual origin–destination–product panel. Entries use the published CSV and preparation code to qualify manuscript descriptions where they differ. Unverified details are identified in the corresponding entries.
     </p>
   </section>
 
@@ -38,16 +39,12 @@
     <h2 id="summary-heading">Dataset Summary</h2>
     <div class="card-grid">
       <div class="placeholder">
-        <h3>Variables documented</h3>
+        <h3>Panel columns documented</h3>
         <p id="variableCount" aria-live="polite">Loading…</p>
       </div>
       <div class="placeholder">
-        <h3>Status</h3>
-        <p>MVP</p>
-      </div>
-      <div class="placeholder">
         <h3>Source</h3>
-        <p>overview_panel_data.csv</p>
+        <p><a href="data_panel_overview.html">Bilateral panel (2016–2021)</a></p>
       </div>
     </div>
   </section>
@@ -83,7 +80,7 @@
     </div>
   </div>
   <nav class="footer-links" aria-label="Research information"><a href="about_research.html">About the Research</a><a href="about_research.html#data-sources">Data Sources</a><a href="about_research.html#contact">Contact</a></nav>
-  <p class="footer-disclaimer">Results are based on the defended master's thesis.<br>Forecast scenarios are conditional analytical stress tests<br>and should not be interpreted as probabilistic forecasts.</p>
+  <p class="footer-disclaimer">Based on the defended master’s thesis. Forecast scenarios are conditional stress tests.</p>
 </footer>
 
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
@@ -98,6 +95,11 @@
     countElement.textContent = "Unavailable";
     errorElement.textContent = message;
     errorElement.hidden = false;
+  }
+
+  if (!window.Papa || !window.jQuery?.fn?.DataTable) {
+    showError("The interactive dictionary could not start. The CSV download is available above.");
+    return;
   }
 
   Papa.parse("data/data_dictionary.csv", {
@@ -120,7 +122,7 @@
       }
 
       const columns = fields.map(function (field) {
-        return { title: field, data: field };
+        return { title: field, data: field, render: $.fn.dataTable.render.text() };
       });
 
       countElement.textContent = data.length.toLocaleString();

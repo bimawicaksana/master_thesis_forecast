@@ -108,7 +108,7 @@
       marker:{color:rows.map(r=>focus.includes(r.product_code)?'#1f77b4':'rgba(31,119,180,0.15)'),line:{color:'#1f77b4',width:1.5}},
       customdata:rows.map(r=>[r.product_code,Number(r.baseline_trade_tons),Number(r.scenario_trade_tons),Number(r.scenario_trade_index),focus.includes(r.product_code)?'Dashboard focus':'Other represented product']),
       hovertemplate:'%{x} (%{customdata[0]})<br>%{customdata[4]}<br>Baseline: %{customdata[1]:,.3f} t<br>Scenario: %{customdata[2]:,.3f} t<br>Scenario Index: %{customdata[3]:.2f}<br>Trade Change: %{y:+.2f}%<extra></extra>'
-    }],{...layout(),margin:{l:65,r:20,t:20,b:160},xaxis:{tickvals:rows.map(r=>r.product_label),ticktext:rows.map(r=>escape(r.product_label).replace(/; /g,';<br>').replace(' and canary seeds','<br>and canary seeds')),tickangle:-30},yaxis:{title:'Trade Change vs Baseline (%)',zeroline:true,zerolinewidth:2,zerolinecolor:'#777'},shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:0,y1:0,line:{color:'#777',width:1}}]},options);
+    }],{...layout(),margin:{l:65,r:20,t:20,b:160},xaxis:{tickvals:rows.map(r=>r.product_label),ticktext:rows.map(r=>r.product_code==='1008'?'Other cereals':escape(r.product_label.split(/ and meslin| \(corn\)/)[0])),tickangle:-90},yaxis:{title:'Trade Change vs Baseline (%)',zeroline:true,zerolinewidth:2,zerolinecolor:'#777'},shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:0,y1:0,line:{color:'#777',width:1}}]},options);
     status('products',names[state.scenario]+' · '+el('product-year').value+' · All '+rows.length+' products shown');
   }
   async function renderCost() {

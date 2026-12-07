@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Segmentation and Forecasting of Maritime Agri-Food Trade Dashboard</title>
+  <title>Maritime Cereal Trade Research Dashboard</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -15,32 +16,24 @@
     <a href="segmentation.html">Segmentation</a>
     <a href="transport_cost_model.html">Transport Cost</a>
     <a href="trade_flow_model.html">Trade Flow</a>
-    <a href="forecast_simulation.html">Simulation</a>
+    <a href="forecast_simulation.html">Forecast Simulation</a>
     <a href="data_panel_overview.html">Data</a>
-  <a href="about_research.html">About the Research</a></div></nav>
+    <a href="about_research.html">About the Research</a>
+  </div>
+</nav>
 
 <header>
-  <h1>Research Showcase Dashboard</h1>
-  <p>
-    Interactive dashboards output of the Master Thesis:<br>
-    <strong>“Segmentation and Forecasting of Maritime Agri-Food Trade for Food Security: A Gravity–Machine Learning Approach”</strong><br>
-    Author: <strong>Bima surya wicaksana</strong><br>
-  </p>
+  <h1>Maritime Cereal Trade Research Dashboard</h1>
+  <p>Companion to the master’s thesis <cite>Segmentation and Forecasting of Maritime Cereal Trade for Food Security: A Bilateral Gravity–Machine Learning Framework</cite></p>
+  <p>Bima Surya Wicaksana · KEDGE Business School · 2026</p>
 </header>
 
 <main>
 
   <section>
-    <h2>About the Research</h2>
-    <p class="meta">
-      This dashboard accompanies the submitted master’s thesis and provides an open-access view of the
-      empirical results developed in the study. The research examines bilateral maritime trade flows of
-      food-security-relevant agricultural commodities using a combined gravity–machine learning framework.
-      Econometric specifications (OLS and PPML) are employed to identify structural trade relationships,
-      while artificial neural networks are used to enhance short-horizon forecasting performance under
-      heterogeneous and volatile trade conditions. The dashboard is designed to support transparency,
-      replicability, and policy-relevant interpretation of the thesis results.
-    </p>
+    <h2>Research Objective</h2>
+    <p>The thesis identifies food-security-relevant commodities and trade corridors, compares gravity-based and machine-learning approaches to forecasting bilateral shipping costs and trade volumes, and uses conditional scenarios to examine exposure across countries and corridors. It also examines whether food-system indicators and nonlinear methods improve predictive performance. The dashboard’s published panel covers eight cereal product categories from 2016 to 2021 (thesis Section 1.3 and Table 3-1).</p>
+    <p><strong>Main research question (dashboard paraphrase of thesis Section 1.2).</strong> How can maritime transport markets for critical agricultural commodities be forecast to support food-security analysis?</p>
   </section>
 
   <section>
@@ -48,64 +41,43 @@
     <div class="card-grid">
 
       <a class="card" href="segmentation.html">
-        <h3>Trade & Risk Segmentation</h3>
-        <p>
-          Segmentation of countries, commodities, and bilateral corridors based on
-          observed maritime agri-food trade patterns, dependency, and food-security
-          relevance using historical data.
-        </p>
+        <h3>Trade &amp; Risk Segmentation</h3>
+        <p>Compare importers using historical food-gap and transport-cost exposure indicators, and explore corridors ranked by their observed structural characteristics.</p>
       </a>
 
       <a class="card" href="transport_cost_model.html">
-        <h3>Forecast Transport Cost Model</h3>
-        <p>
-          Overview of maritime transport cost modelling results, comparing
-          econometric gravity-based specifications and machine learning approaches,
-          including model diagnostics and performance metrics.
-        </p>
+        <h3>Transport Cost Model</h3>
+        <p>Examine estimates of maritime transport expenditure per ton from econometric and machine-learning models, with evaluation results shown on their respective scales.</p>
       </a>
 
       <a class="card" href="trade_flow_model.html">
         <h3>Trade Flow Model</h3>
-        <p>
-          Bilateral maritime trade flow modelling results using structural gravity
-          models and artificial neural networks, highlighting explanatory power
-          and predictive performance.
-        </p>
+        <p>Explore how bilateral gravity models and neural networks relate maritime trade volumes to transport costs, market size and other trade determinants.</p>
       </a>
       <a class="card" href="forecast_simulation.html">
         <h3>Forecast Simulation</h3>
-        <p>
-          Scenario-based simulation dashboard allowing users to explore forecasted
-          maritime trade and transport cost outcomes by adjusting key assumptions.
-          Simulations use estimated transport-cost and trade-flow models.
-        </p>
+        <p>Compare saved baseline and shock cases for maritime cereal trade and transport costs from 2025 to 2030.</p>
       </a>
 
     </div>
   </section>
 
   <section>
-    <h2>Data View</h2>
-    <p class="meta">
-      This section provides access to the underlying panel datasets used in the empirical analysis.
-      To ensure transparency and reproducibility, the processed bilateral trade and transport datasets
-      are made available in tabular form. These tables correspond to the inputs used for the estimation
-      and forecasting exercises reported in the thesis.
-    </p>
+    <h2>Research Data</h2>
+    <p>Browse the processed 2016–2021 bilateral panel and the metadata for its published columns.</p>
 
     <div class="card-grid">
 
       <a class="card" href="data_panel_overview.html">
-        <h3>📊 Bilateral Panel Dataset</h3>
+        <h3>Bilateral Panel Dataset</h3>
         <p>
-          Full country–commodity–year panel including maritime trade volumes, transport costs,
+          Origin–destination–product–year panel including maritime trade volumes, transport costs,
           connectivity indicators, and macroeconomic controls.
         </p>
       </a>
 
       <a class="card" href="data_dictionary.html">
-        <h3>📘 Data Dictionary</h3>
+        <h3>Data Dictionary</h3>
         <p>
           Variable definitions, units of measurement, transformations, and data source references
           corresponding to the empirical models.
@@ -116,17 +88,8 @@
   </section>
 
   <section>
-    <h2>Methodology Summary</h2>
-    <p class="meta">
-      <strong>Data:</strong> Consolidated bilateral panel dataset (2015–2021) combining UNCTAD maritime trade
-      flows, FAO Food Balance Sheet indicators, CEPII gravity variables, and liner shipping connectivity metrics.<br><br>
-
-      <strong>Methods:</strong> Structural gravity models estimated via OLS and PPML with fixed effects, benchmarked
-      against machine-learning-based forecasting using artificial neural networks (ANN).<br><br>
-
-      <strong>Scope:</strong> Commodity- and corridor-level analysis of maritime agri-food trade with forward-looking
-      baseline projections to support food security risk assessment.
-    </p>
+    <h2>How the Modules Fit Together</h2>
+    <p>Historical segmentation describes importer exposure and corridor characteristics (thesis Section 3.4 and Chapter 4). The models estimate maritime costs and trade volumes using bilateral gravity, freight-market and food-system inputs as appropriate (Sections 3.6–3.7). In the implemented simulation, the transport-cost ANN estimates expenditure per tonne under each set of inputs. Those estimates feed the trade-flow ANN. The dashboard compares the projected volumes with the matching baseline (Sections 3.9 and 5.3.1).</p>
   </section>
 
 </main>
@@ -149,7 +112,7 @@
     </div>
   </div>
   <nav class="footer-links" aria-label="Research information"><a href="about_research.html">About the Research</a><a href="about_research.html#data-sources">Data Sources</a><a href="about_research.html#contact">Contact</a></nav>
-  <p class="footer-disclaimer">Results are based on the defended master's thesis.<br>Forecast scenarios are conditional analytical stress tests<br>and should not be interpreted as probabilistic forecasts.</p>
+  <p class="footer-disclaimer">Based on the defended master’s thesis. Forecast scenarios are conditional stress tests.</p>
 </footer>
 
 </body>

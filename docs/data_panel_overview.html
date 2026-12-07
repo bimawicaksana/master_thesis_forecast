@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bilateral Panel Dataset</title>
 
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
 
   <!-- DataTables CSS -->
@@ -21,26 +22,31 @@
     <a href="segmentation.html">Segmentation</a>
     <a href="transport_cost_model.html">Transport Cost</a>
     <a href="trade_flow_model.html">Trade Flow</a>
-    <a href="forecast_simulation.html">Forecast</a>
+    <a href="forecast_simulation.html">Forecast Simulation</a>
     <a href="data_panel_overview.html" aria-current="page">Data</a>
-  <a href="about_research.html">About the Research</a></div></nav>
+    <a href="about_research.html">About the Research</a>
+  </div>
+</nav>
 
 <main>
 <section>
-<h1 class="page-title">Bilateral Maritime Agri-Food Panel Dataset (2015–2021)</h1>
+<h1 class="page-title">Bilateral Maritime Cereal Panel (2016–2021)</h1>
 
 <p>
 This interactive table presents the processed bilateral panel dataset used in the
 econometric and machine learning models of the thesis.
-Use the search box to filter observations and scroll to explore the full variable set.
+Use the search box to filter observations and scroll the table to explore all 51 columns. See the <a href="data_dictionary.html">data dictionary</a> for definitions, units and sources.
 </p>
 
 <p>
 <a href="data/overview_panel_data.csv" download>
-⬇ Download full dataset (CSV)
+Download bilateral panel (CSV)
 </a>
 </p>
 
+<noscript><p>Enable JavaScript to browse the table, or download the CSV above.</p></noscript>
+<p id="panelStatus" role="status">Loading the bilateral panel…</p>
+<p id="panelError" role="alert" hidden></p>
 <table id="panelTable" class="display nowrap">
   <thead>
     <tr></tr>
@@ -67,7 +73,7 @@ Use the search box to filter observations and scroll to explore the full variabl
     </div>
   </div>
   <nav class="footer-links" aria-label="Research information"><a href="about_research.html">About the Research</a><a href="about_research.html#data-sources">Data Sources</a><a href="about_research.html#contact">Contact</a></nav>
-  <p class="footer-disclaimer">Results are based on the defended master's thesis.<br>Forecast scenarios are conditional analytical stress tests<br>and should not be interpreted as probabilistic forecasts.</p>
+  <p class="footer-disclaimer">Based on the defended master’s thesis. Forecast scenarios are conditional stress tests.</p>
 </footer>
 
 <!-- jQuery -->
@@ -80,36 +86,59 @@ Use the search box to filter observations and scroll to explore the full variabl
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 
 <script>
-Papa.parse("data/overview_panel_data.csv", {
-  download: true,
-  header: true,
-  skipEmptyLines: true,
-  complete: function(results) {
+(() => {
+  const status = document.getElementById("panelStatus");
+  const error = document.getElementById("panelError");
 
-    const data = results.data;
-
-    if (!data || data.length === 0) {
-      console.error("No data loaded from CSV.");
-      return;
-    }
-
-    const columns = Object.keys(data[0]).map(col => ({
-      title: col,
-      data: col
-    }));
-
-    $('#panelTable').DataTable({
-      data: data,
-      columns: columns,
-      scrollX: true,
-      scrollY: "500px",
-      scrollCollapse: true,
-      paging: true,
-      pageLength: 25,
-      deferRender: true
-    });
+  function showError() {
+    status.hidden = true;
+    error.textContent = "The interactive panel could not load. Refresh to try again, or use the CSV download above.";
+    error.hidden = false;
   }
-});
+
+  if (!window.Papa || !window.jQuery?.fn?.DataTable) {
+    showError();
+    return;
+  }
+
+  try {
+    Papa.parse("data/overview_panel_data.csv", {
+      download: true,
+      header: true,
+      skipEmptyLines: true,
+      complete({ data, errors, meta }) {
+        if (errors.length || !data.length || !meta.fields?.includes("year")) {
+          showError();
+          return;
+        }
+
+        try {
+          const columns = meta.fields.map(field => ({
+            title: field || "(unnamed export index)",
+            data: row => row[field],
+            render: $.fn.dataTable.render.text()
+          }));
+          $("#panelTable").DataTable({
+            data,
+            columns,
+            scrollX: true,
+            scrollY: "500px",
+            scrollCollapse: true,
+            paging: true,
+            pageLength: 25,
+            deferRender: true
+          });
+          status.textContent = `${data.length.toLocaleString()} observations loaded.`;
+        } catch {
+          showError();
+        }
+      },
+      error: showError
+    });
+  } catch {
+    showError();
+  }
+})();
 </script>
 
 </body>

@@ -148,7 +148,7 @@
       const card=document.createElement("article");card.className="tf-panel";
       const h=document.createElement("h3");h.textContent=row.model;card.append(h);
       badge(card,human(row.evaluation_scope));badge(card,human(row.provenance));
-      paragraph(card,"Evaluation scope: "+human(row.evaluation_scope)+". Scale: "+human(row.scale)+". Target: "+human(row.target)+".");
+      paragraph(card,"Model target: "+human(row.target)+".");
       const metrics=document.createElement("dl");metrics.className="tf-metrics";
       for(const [key,label,digits,suffix] of [
         ["r2","R²",4,""],["rmse","RMSE",4,""],["mae","MAE",4,""],["mape","MAPE",2,"%"],

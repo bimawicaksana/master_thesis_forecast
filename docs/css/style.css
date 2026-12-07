@@ -29,9 +29,9 @@
 .forecast :is(button,select,summary,input):focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 .forecast .fc-checkbox { display: flex; align-items: center; gap: 8px; }
 .forecast .fc-chart { width: 100%; height: 430px; }
-.forecast .fc-products-chart { min-width: 650px; height: 520px; }
+.forecast .fc-products-chart { height: 520px; }
 .forecast .fc-corridor-chart { height: 500px; }
-.forecast .fc-chart-scroll, .forecast .fc-table-scroll { overflow-x: auto; }
+.forecast .fc-table-scroll { overflow-x: auto; }
 .forecast .fc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .forecast .fc-table th, .forecast .fc-table td { padding: 12px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .forecast .fc-table th:first-child, .forecast .fc-table td:first-child { text-align: left; }
@@ -92,7 +92,8 @@
 .transport-cost .tc-metadata { font-size: 14px; overflow-wrap: anywhere; }
 .transport-cost .tc-filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 18px 0; }
 .transport-cost select { max-width: 100%; padding: 10px; font: inherit; border: 1px solid #b9c9d8; border-radius: 4px; background: white; color: var(--text); }
-.transport-cost .tc-chart { width: 100%; height: 470px; }
+/* Plotly redraws after the container changes size. Confine the outgoing frame. */
+.transport-cost .tc-chart { width: 100%; height: 470px; overflow: clip; }
 .transport-cost .tc-ann-chart { height: 580px; }
 .transport-cost .tc-error { padding: 14px; border-left: 4px solid #b44343; background: #fff1ef; color: #7c2929; }
 .transport-cost table.dataTable td { white-space: nowrap; }
@@ -127,8 +128,6 @@
 .segmentation .seg-panel { margin: 24px 0; }
 .segmentation .seg-panel h3 { margin-top: 0; color: var(--primary-dark); }
 .segmentation .seg-chart { width: 100%; height: 520px; }
-.segmentation .seg-bar-viewport { overflow-x: auto; }
-.segmentation #corridor-bar { min-width: 580px; }
 .segmentation #bar-window { display: block; width: 100%; margin: 12px 0; }
 .segmentation .seg-legend { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; padding: 0; font-size: 13px; }
 .segmentation .seg-legend li::before { content: "●"; margin-right: 7px; }
@@ -370,5 +369,25 @@ footer {
 
   .card-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Keep DataTables controls outside the scrolling data viewport. */
+.dataTables_wrapper { min-width: 0; }
+.dataTables_wrapper .dataTables_filter input { max-width: 100%; }
+#panelError, #dictionaryError { color: #7c2929; }
+
+@media (max-width: 640px) {
+  .dataTables_wrapper .dataTables_length label,
+  .dataTables_wrapper .dataTables_filter label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dataTables_wrapper .dataTables_paginate .paginate_button {
+    padding: 5px 8px;
   }
 }

@@ -155,7 +155,7 @@
       el("bar-window-control").hidden = bars.length <= pageSize;
       const barLayout = {
         ...baseLayout(),height:Math.max(400,Math.min(pageSize,bars.length)*28+100),
-        margin:{l:240,r:25,t:20,b:65},
+        margin:{l:115,r:25,t:20,b:65},
         xaxis:{title:{text:"Opportunity Score"},automargin:true},
         yaxis:{type:"category",autorange:"reversed",automargin:true,tickfont:{size:10}}
       };
@@ -163,10 +163,14 @@
       // Every selected row is accessible through this slider and remains in the other views.
       async function drawBars() {
         const start = Number(slider.value), visible = bars.slice(start,start+pageSize);
+        const corridorLabel = row => row.origin_label + " → " + row.destination_label;
+        const compactName = name => name.length > 13 ? name.slice(0,12) + "…" : name;
+        barLayout.yaxis.tickvals = visible.map(corridorLabel);
+        barLayout.yaxis.ticktext = visible.map(row => escape(compactName(row.origin_label) + " → " + compactName(row.destination_label)));
         el("bar-window-label").textContent = "Bar chart view: " + (bars.length ? start+1 : 0) + "–" + Math.min(start+pageSize,bars.length) + " of " + format(bars.length);
         return Plotly.react("corridor-bar",[{
           type:"bar",orientation:"h",x:visible.map(r => number(r.opportunity_score)),
-          y:visible.map(r => r.origin_label + " → " + r.destination_label),
+          y:visible.map(corridorLabel),
           customdata:visible.map(details),hovertemplate:hover,
           marker:{color:visible.map(r => String(r.top_corridor).toLowerCase() === "true" ? "#1f4e79" : "#8199b0")}
         }],barLayout,config);

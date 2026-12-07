@@ -1,51 +1,52 @@
 Variable,Description,Unit,Source,Transformation,Used In
-year,TODO,TODO,TODO,TODO,TODO
-origin_label,TODO,TODO,TODO,TODO,TODO
-origin_isocode,TODO,TODO,TODO,TODO,TODO
-origin_code,TODO,TODO,TODO,TODO,TODO
-origin_subregion,TODO,TODO,TODO,TODO,TODO
-origin_region,TODO,TODO,TODO,TODO,TODO
-destination_label,TODO,TODO,TODO,TODO,TODO
-destination_isocode,TODO,TODO,TODO,TODO,TODO
-destination_code,TODO,TODO,TODO,TODO,TODO
-destination_subregion,TODO,TODO,TODO,TODO,TODO
-destination_region,TODO,TODO,TODO,TODO,TODO
-product_label,TODO,TODO,TODO,TODO,TODO
-product_code,TODO,TODO,TODO,TODO,TODO
-product_parent_label,TODO,TODO,TODO,TODO,TODO
-subregion_trade_category,TODO,TODO,TODO,TODO,TODO
-region_trade_category,TODO,TODO,TODO,TODO,TODO
-origin_gdp_usd_current,TODO,TODO,TODO,TODO,TODO
-origin_population_total,TODO,TODO,TODO,TODO,TODO
-destination_gdp_usd_current,TODO,TODO,TODO,TODO,TODO
-destination_population_total,TODO,TODO,TODO,TODO,TODO
-cepii_dist,TODO,TODO,TODO,TODO,TODO
-cepii_contig,TODO,TODO,TODO,TODO,TODO
-cepii_comlang_ethno,TODO,TODO,TODO,TODO,TODO
-cepii_wto_o,TODO,TODO,TODO,TODO,TODO
-cepii_wto_d,TODO,TODO,TODO,TODO,TODO
-cepii_eu_o,TODO,TODO,TODO,TODO,TODO
-cepii_eu_d,TODO,TODO,TODO,TODO,TODO
-cepii_fta_wto,TODO,TODO,TODO,TODO,TODO
-cepii_rta_type,TODO,TODO,TODO,TODO,TODO
-origin_daily_calorific_food_per_capita,TODO,TODO,TODO,TODO,TODO
-origin_production_qty,TODO,TODO,TODO,TODO,TODO
-origin_production_kcal_perday,TODO,TODO,TODO,TODO,TODO
-destination_daily_calorific_food_per_capita,TODO,TODO,TODO,TODO,TODO
-destination_production_kcal_perday,TODO,TODO,TODO,TODO,TODO
-destination_production_qty,TODO,TODO,TODO,TODO,TODO
-daily_calorific_food_per_capita_unit,TODO,TODO,TODO,TODO,TODO
-production_unit,TODO,TODO,TODO,TODO,TODO
-lsbci,TODO,TODO,TODO,TODO,TODO
-approx_avg_fb_rate_usd,TODO,TODO,TODO,TODO,TODO
-bdi_avg_usdprice,TODO,TODO,TODO,TODO,TODO
-transport_expenditure_us_value_seamodes,TODO,TODO,TODO,TODO,TODO
-transport_work_in_tonkm_value_seamodes,TODO,TODO,TODO,TODO,TODO
-transport_work_km_seamodes,TODO,TODO,TODO,TODO,TODO
-transport_expend_per_ton_seamodes,TODO,TODO,TODO,TODO,TODO
-seamode_transport_cost_intensity_in_us_per_tonkm_value,TODO,TODO,TODO,TODO,TODO
-fob_value_seamodes,TODO,TODO,TODO,TODO,TODO
-tons_value_allmodes,TODO,TODO,TODO,TODO,TODO
-tons_value_seamodes,TODO,TODO,TODO,TODO,TODO
-maritime_trade_share,TODO,TODO,TODO,TODO,TODO
-cost_intensity_ratio,TODO,TODO,TODO,TODO,TODO
+(unnamed export index),Unnamed leading CSV field. Sequential export row index (0–62605).,Row number,Published CSV,Sequential values verified in the export. Export step not recovered.,Display reference only. No model use verified.
+year,Calendar year of the bilateral observation. The panel covers 2016–2021.,Calendar year,UNCTAD bilateral trade and transport extracts,"Calendar-year alignment and panel join key (thesis Sections 3.2.2–3.3 and Equation 3-1). Table 3-1 dates the UNCTAD trade/cost inputs to 2016–2021, matching the published CSV.",Panel joins and sample selection. 2021 segmentation filter.
+origin_label,Name of the exporting economy.,Text,UNCTAD bilateral trade and transport extracts,Labels are stripped of surrounding whitespace for country metadata joins.,Panel joins and corridor grouping
+origin_isocode,Three-letter economy code for the exporting economy.,Alphabetic code,UNCTAD country metadata,The thesis describes ISO3 harmonization in Section 3.2.2. The exact final attachment step for this export was not recovered.,Transport-cost models and Trade-flow models country identifiers and fixed effects
+origin_code,Numeric-style code for the exporting economy.,Identifier,UNCTAD country metadata,Country reference joined by label with an alias fallback. Retain leading zeroes.,Country identification and panel preparation
+origin_subregion,UNCTAD subregion of the exporting economy.,Category,UNCTAD country metadata,Country reference joined by label with an alias fallback.,Geographic grouping
+origin_region,UNCTAD region of the exporting economy.,Category,UNCTAD country metadata,Country reference joined by label with an alias fallback.,Geographic grouping and regional distance imputation
+destination_label,Name of the importing economy.,Text,UNCTAD bilateral trade and transport extracts,Labels are stripped of surrounding whitespace for country metadata joins.,"Panel joins, corridor grouping and importer segmentation"
+destination_isocode,Three-letter economy code for the importing economy.,Alphabetic code,UNCTAD country metadata,The thesis describes ISO3 harmonization in Section 3.2.2. The exact final attachment step for this export was not recovered.,Transport-cost models and Trade-flow models country identifiers and fixed effects
+destination_code,Numeric-style code for the importing economy.,Identifier,UNCTAD country metadata,Country reference joined by label with an alias fallback. Retain leading zeroes.,Country identification and panel preparation
+destination_subregion,UNCTAD subregion of the importing economy.,Category,UNCTAD country metadata,Country reference joined by label with an alias fallback.,Geographic grouping
+destination_region,UNCTAD region of the importing economy.,Category,UNCTAD country metadata,Country reference joined by label with an alias fallback.,Geographic grouping and regional distance imputation and importer segmentation filter
+product_label,Name of the cereal product category.,Text,UNCTAD trade extract and UNCTAD–FAO product reference,Used as a product join key.,Panel joins and commodity-level analysis
+product_code,Identifier for the cereal product category.,Product code,UNCTAD–FAO product reference,Thesis Section 3.2.2 describes the FAO–HS concordance used to align trade and food-balance categories. The complete upstream crosswalk was not recovered.,"Commodity-specific models, categorical encodings and scenario product identification"
+product_parent_label,Parent product group. The panel reports Cereals.,Category,UNCTAD–FAO product reference,Final panel construction step not verified,Commodity grouping
+subregion_trade_category,Whether the origin and destination are in the same subregion.,Category,Published panel and UNCTAD geographic labels,Published categories are intra sub-region and inter sub-region. Exact derivation step not recovered.,No direct model use verified
+region_trade_category,Whether the origin and destination are in the same region.,Category,Published panel and UNCTAD geographic labels,Published categories are intra region and inter region. Exact derivation step not recovered.,No direct model use verified
+origin_gdp_usd_current,GDP of the exporting economy at current prices.,Current USD,World Bank GDP and population indicators,Coerced to numeric and joined by mapped economy and year. Logged for model features.,Transport-cost models and Trade-flow models
+origin_population_total,Total population of the exporting economy.,People,World Bank GDP and population indicators,Joined by mapped economy and year. Multiplied by daily per-capita food supply to derive total daily food supply.,Derived food supply for segmentation and trade-flow modeling
+destination_gdp_usd_current,GDP of the importing economy at current prices.,Current USD,World Bank GDP and population indicators,Coerced to numeric and joined by mapped economy and year. Logged for model features.,Transport-cost models and Trade-flow models
+destination_population_total,Total population of the importing economy.,People,World Bank GDP and population indicators,Joined by mapped economy and year. Multiplied by daily per-capita food supply to derive total daily food supply.,Derived food supply for segmentation and trade-flow modeling
+cepii_dist,Bilateral distance from the CEPII gravity data.,km,CEPII Gravity V202211,"Model preparation sets domestic pairs to 1 km, imputes by region-pair median then global median, and creates log distance.",Transport-cost models and Trade-flow models
+cepii_contig,Origin and destination share a land border.,Binary indicator,CEPII Gravity V202211,Training notebook fills missing values with zero.,Trade-flow models
+cepii_comlang_ethno,Origin and destination share a common ethnic language by the CEPII definition.,Binary indicator,CEPII Gravity V202211,Training notebook fills missing values with zero.,Trade-flow models
+cepii_wto_o,Origin WTO membership.,Binary indicator,CEPII Gravity V202211,Training notebook forward-fills in row order and fills remaining missing values with zero.,Trade-flow models
+cepii_wto_d,Destination WTO membership.,Binary indicator,CEPII Gravity V202211,Training notebook forward-fills in row order and fills remaining missing values with zero.,Trade-flow models
+cepii_eu_o,Origin EU membership.,Binary indicator,CEPII Gravity V202211,Training notebook forward-fills in row order and fills remaining missing values with zero.,Preprocessed in training. No direct use in displayed model verified.
+cepii_eu_d,Destination EU membership.,Binary indicator,CEPII Gravity V202211,Training notebook forward-fills in row order and fills remaining missing values with zero.,Preprocessed in training. No direct use in displayed model verified.
+cepii_fta_wto,Bilateral free trade agreement indicator from WTO-sourced CEPII data.,Binary indicator,CEPII Gravity V202211,Training notebook forward-fills in row order and fills remaining missing values with zero.,Trade-flow models
+cepii_rta_type,CEPII regional trade agreement type code.,Category code,CEPII Gravity V202211,Source categories retained in the panel. Exact code mapping not verified here.,No direct model use verified
+origin_daily_calorific_food_per_capita,Daily per-capita caloric food supply for the exporting economy and product.,kcal per person per day,FAO Food Balance Sheets,"Joined via mapped economy name, year and product. Multiplied by population for total daily food supply.",Combined with population as a proxy for total daily food requirements (thesis Section 3.3). Used for the food-gap calculation and trade-flow modelling.
+origin_production_qty,Production quantity for the exporting economy and product.,Thousand metric tonnes,FAO Food Balance Sheets,"Joined via mapped economy name, year and product. Logged in some specifications.",Production input for trade-flow modelling and conversion to daily calories. Origin production proxies export capacity (thesis Section 3.3).
+origin_production_kcal_perday,Estimated daily caloric equivalent of the exporting economy’s production for the product.,kcal per day,FAO production and product-level kcal/kg mapping,"Production in thousand tonnes × 1,000,000 × product kcal/kg ÷ 365. The upstream energy conversion reference is not independently verified.",Origin food-gap calculation in segmentation notebook
+destination_daily_calorific_food_per_capita,Daily per-capita caloric food supply for the importing economy and product.,kcal per person per day,FAO Food Balance Sheets,"Joined via mapped economy name, year and product. Multiplied by population for total daily food supply.",Combined with population as a proxy for total daily food requirements (thesis Section 3.3). Used for the food-gap calculation and trade-flow modelling.
+destination_production_kcal_perday,Estimated daily caloric equivalent of the importing economy’s production for the product.,kcal per day,FAO production and product-level kcal/kg mapping,"Production in thousand tonnes × 1,000,000 × product kcal/kg ÷ 365. The upstream energy conversion reference is not independently verified.",Country exposure segmentation
+destination_production_qty,Production quantity for the importing economy and product.,Thousand metric tonnes,FAO Food Balance Sheets,"Joined via mapped economy name, year and product. Logged in some specifications.",Production input for trade-flow modelling and conversion to daily calories. Destination production enters the food-gap calculation.
+daily_calorific_food_per_capita_unit,Reported source unit for the matched per-capita daily food-supply series.,Unit label,FAO Food Balance Sheets,Carried into the panel through the origin FAO join. Populated values read kcal/cap/d.,Interpretation of per-capita food supply
+production_unit,Reported source unit for matched production quantities.,Unit label,FAO Food Balance Sheets,Carried into the panel through the origin FAO join. The retained panel reports 1000 t.,Panel selection and production unit interpretation
+lsbci,Bilateral Liner Shipping Connectivity Index.,Index,UNCTAD LSBCI,Mean of available quarterly index observations by directed economy pair and year. Training fills missing values with zero.,"Transport-cost models, Trade-flow models and Corridor Opportunity Score"
+approx_avg_fb_rate_usd,Annual global container freight-rate proxy.,USD. Rate denominator not verified.,"Freightos Container Freight Index (FBX), named in thesis Table 3-1. Preparation reads the PostgreSQL extract_fbx_global_cleaned table.",Joined by year and logged for cost modelling. The exact upstream series construction and annual aggregation were not recovered.,Transport-cost models
+bdi_avg_usdprice,Annual average of the Baltic Dry Index Price series. The legacy field name includes usdprice.,Index points. Thesis Table 3-1 labels the Price field USD. No currency conversion is documented.,"Baltic Dry Index historical data, attributed to Investing.com in thesis Table 3-1.","Average Price within each month, then average the monthly values by year. Joined by year and logged for cost modeling.",Transport-cost models
+transport_expenditure_us_value_seamodes,Maritime transport expenditure for the flow.,USD,UNCTAD bilateral trade and transport extracts,"Mapped from the transport expenditure field and joined by origin, destination, product and year. Final extract construction not independently verified.",Input to expenditure per ton and transport-cost-to-FOB ratio
+transport_work_in_tonkm_value_seamodes,Maritime transport work for the flow.,Tonne-kilometres,UNCTAD bilateral trade and transport extracts,"Mapped from transport work and joined by origin, destination, product and year. Final extract construction not independently verified.",Input to implied distance and derived trade-flow features in model preparation
+transport_work_km_seamodes,Implied maritime distance based on transport work and tonnage.,km,UNCTAD bilateral trade and transport extracts (derived),Maritime tonne-km divided by maritime tonnes. Notebook replaces zero denominators with missing and fills missing results with zero.,Prepared distance measure. Direct use in displayed models not verified.
+transport_expend_per_ton_seamodes,Maritime transport expenditure per metric tonne.,USD per metric tonne,UNCTAD bilateral trade and transport extracts (derived),Expenditure divided by maritime tonnes. Notebook fills missing ratios with zero and applies model-specific positive-value handling and logging.,"Transport-cost models target, Trade-flow models predictor and Corridor Opportunity Score"
+seamode_transport_cost_intensity_in_us_per_tonkm_value,Source intensity of maritime transport expenditure per tonne-kilometre.,USD per tonne-kilometre,UNCTAD maritime transport intensity extract,Source intensity field. Notebook prepares a floored log feature. Published source intensity is distinct from expenditure per tonne.,Exploratory and feature preparation. Direct use in displayed models not verified.
+fob_value_seamodes,Free-on-board (FOB) trade value for maritime shipments.,USD,UNCTAD maritime FOB extract,Renamed from fob_value_us_value and joined to the bilateral panel.,Denominator of the transport-cost-to-FOB ratio
+tons_value_allmodes,Trade quantity across all transport modes.,Metric tonnes,UNCTAD bilateral trade and transport extracts (derived),Kilograms × 0.001. Notebook training fills missing tonnage values with zero.,Denominator of maritime trade share
+tons_value_seamodes,Trade quantity by maritime modes.,Metric tonnes,UNCTAD bilateral trade and transport extracts (derived),Kilograms × 0.001. Notebook training fills missing tonnage values with zero.,"Trade-flow target, cost-per-tonne denominator and segmentation weight. Also used to derive estimated bulk share, a volume- and product-based proxy (thesis Section 4.3)."
+maritime_trade_share,Share of all-mode trade tonnage carried by maritime modes.,Ratio,UNCTAD bilateral trade and transport extracts (derived),Maritime tonnes divided by all-mode tonnes. Notebook fills missing ratios with zero.,Descriptive measure. Direct use in displayed models not verified.
+cost_intensity_ratio,Maritime transport expenditure relative to FOB trade value.,Ratio,UNCTAD bilateral trade and transport extracts (derived),Maritime transport expenditure divided by maritime FOB value.,Country exposure segmentation after tonnage weighting

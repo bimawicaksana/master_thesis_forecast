@@ -4,22 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maritime Transport Cost Modelling</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Primary navigation"><div class="nav-links"><a href="index.html">Home</a><a href="segmentation.html">Segmentation</a><a href="transport_cost_model.html" aria-current="page">Transport Cost</a><a href="trade_flow_model.html">Trade Flow</a><a href="forecast_simulation.html">Forecast</a><a href="data_panel_overview.html">Data</a><a href="about_research.html">About the Research</a></div></nav>
+<nav class="site-nav" aria-label="Primary navigation">
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="segmentation.html">Segmentation</a>
+    <a href="transport_cost_model.html" aria-current="page">Transport Cost</a>
+    <a href="trade_flow_model.html">Trade Flow</a>
+    <a href="forecast_simulation.html">Forecast Simulation</a>
+    <a href="data_panel_overview.html">Data</a>
+    <a href="about_research.html">About the Research</a>
+  </div>
+</nav>
 <header>
   <h1>Maritime Transport Cost Modelling</h1>
   <p>Gravity-based econometric and machine-learning models for analysing and predicting bilateral maritime transport costs for cereal commodities.</p>
 </header>
 <main class="transport-cost">
-  <span class="status">MVP</span>
-  <p class="meta">Pooled OLS and Gamma GLM provide global structural benchmarks; fixed-effect models capture commodity and country-level heterogeneity. Ridge provides a regularized predictive benchmark. ANN captures nonlinear relationships and was retained in the thesis forecasting framework. Evaluation samples and target scales differ across these model families.</p>
+  <p class="meta">Pooled OLS and Gamma GLM provide global structural benchmarks; fixed-effect models capture commodity and country-level heterogeneity. Ridge provides a regularized predictive benchmark. ANN captures nonlinear relationships and was retained in the thesis forecasting framework. Evaluation samples and target scales differ across these model families. The estimated bulk-share feature uses product eligibility and trade volume to proxy bulk orientation. It does not record how shipments were carried (thesis Section 4.3).</p>
   <aside class="tc-notice" aria-label="Methodology">
     <strong>Research methodology</strong>
     <p>Results are based on the defended master’s thesis. Model evaluation scopes and target scales differ across methods and should be interpreted accordingly.</p>
-    <p>The implemented target is <strong>maritime transport expenditure per ton</strong>; the log target is <strong>log maritime transport expenditure per ton</strong>.</p>
+    <p>The dashboard models use <strong>maritime transport expenditure per tonne</strong> in levels or logs. Expenditure per tonne-kilometre additionally accounts for distance and is a distinct source measure. The pooled specification in thesis Section 5.1.1.1 uses per-tonne-kilometre wording. The dashboard labels follow the implemented target. See Sections 3.6 and 5.1 for the thesis framework.</p>
   </aside>
   <noscript><p class="tc-error">Enable JavaScript to load the model evidence and interactive charts.</p></noscript>
 
@@ -30,7 +40,7 @@
     <div id="pooled-cards" class="tc-card-grid"></div>
     <div class="tc-panel" aria-labelledby="coeff-heading">
       <h3 id="coeff-heading">Pooled coefficients</h3>
-      <p class="tc-notice">Reported coefficient values reproduce the results presented in the defended thesis, including identical displayed coefficients for OLS and Gamma GLM.</p>
+      <p class="tc-notice">Reported coefficient values reproduce thesis Table 5-1, including the identical displayed OLS and Gamma GLM coefficients.</p>
       <p id="coeff-status" role="status" aria-live="polite">Loading coefficients…</p>
       <div class="tc-filters">
         <label for="coefficient-model">Model:</label>
@@ -60,7 +70,7 @@
 
   <section aria-labelledby="ml-heading">
     <h2 id="ml-heading">Machine-Learning Evaluation</h2>
-    <p class="tc-notice">Ridge and ANN metrics are shown for descriptive reference but were generated under different evaluation scopes. Ridge uses held-out observations, whereas ANN results are in-sample fitted evaluations; they should not be interpreted as an equivalent out-of-sample model comparison.</p>
+    <p class="tc-notice">Ridge and ANN metrics are shown for descriptive reference but were generated under different evaluation scopes. Ridge uses a random held-out set. The ANN metrics describe fit on the full sample used for training. The evaluation design supports only descriptive comparison of the reported metrics. Thesis Section 5.1.2 discusses held-out testing for the ANN. The preserved dashboard ANN artifact supports an in-sample fitted evaluation.</p>
     <p id="ml-status" role="status" aria-live="polite">Loading machine-learning metrics…</p>
     <div id="ml-cards" class="tc-card-grid"></div>
   </section>
@@ -117,7 +127,7 @@
     </div>
   </div>
   <nav class="footer-links" aria-label="Research information"><a href="about_research.html">About the Research</a><a href="about_research.html#data-sources">Data Sources</a><a href="about_research.html#contact">Contact</a></nav>
-  <p class="footer-disclaimer">Results are based on the defended master's thesis.<br>Forecast scenarios are conditional analytical stress tests<br>and should not be interpreted as probabilistic forecasts.</p>
+  <p class="footer-disclaimer">Based on the defended master’s thesis. Forecast scenarios are conditional stress tests.</p>
 </footer>
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>

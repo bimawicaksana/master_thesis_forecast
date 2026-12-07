@@ -4,18 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maritime Trade Flow Modelling</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Primary navigation"><div class="nav-links"><a href="index.html">Home</a><a href="segmentation.html">Segmentation</a><a href="transport_cost_model.html">Transport Cost</a><a href="trade_flow_model.html" aria-current="page">Trade Flow</a><a href="forecast_simulation.html">Simulation</a><a href="data_panel_overview.html">Data</a><a href="about_research.html">About the Research</a></div></nav>
+<nav class="site-nav" aria-label="Primary navigation">
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="segmentation.html">Segmentation</a>
+    <a href="transport_cost_model.html">Transport Cost</a>
+    <a href="trade_flow_model.html" aria-current="page">Trade Flow</a>
+    <a href="forecast_simulation.html">Forecast Simulation</a>
+    <a href="data_panel_overview.html">Data</a>
+    <a href="about_research.html">About the Research</a>
+  </div>
+</nav>
 <header><h1>Maritime Trade Flow Modelling</h1><p>Gravity-based econometric and machine-learning models for bilateral maritime cereal trade volumes.</p></header>
 <main class="trade-flow">
-  <span class="status">MVP</span>
   <p class="meta">OLS provides interpretable gravity relationships in log trade volume. PPML models trade volume in levels and handles zero/nonnegative outcomes. Fixed-effect specifications capture structural heterogeneity. ANN captures nonlinear interactions and was retained as the main predictive trade-flow model in the thesis.</p>
   <aside class="tf-notice" aria-label="Methodology">
     <strong>Research methodology</strong>
-    <p>Model evaluation scopes and metric scales differ across methods and should be interpreted accordingly. ANN performance is presented using the evaluation metrics reported in the thesis.</p>
+    <p>See thesis Sections 3.7 and 3.8.2 for the modelling framework and evaluation criteria, and Section 5.2 for the results. Tables 5-5 and 5-6 report the OLS and PPML coefficients, respectively.</p>
   </aside>
   <noscript><p class="tf-error">Enable JavaScript to load the research evidence and interactive charts.</p></noscript>
   <section aria-labelledby="overview-heading">
@@ -32,7 +42,7 @@
   </section>
   <section aria-labelledby="performance-heading">
     <h2 id="performance-heading">Econometric Performance</h2>
-    <p class="meta">OLS and PPML are presented separately. Consult each metric’s scale, evaluation scope; these panels do not form a model leaderboard.</p>
+    <p class="meta">Ordinary adjusted R² describes fit for the OLS log-volume outcome while accounting for the number of predictors. McFadden pseudo-R² compares the fitted PPML likelihood with a reference likelihood. The two describe different aspects of fit.</p>
     <p id="metrics-status" role="status" aria-live="polite">Loading econometric metrics…</p>
     <div class="tf-panel">
       <h3>OLS Adjusted R² by Specification</h3>
@@ -42,7 +52,7 @@
     </div>
     <div class="tf-panel">
       <h3>PPML Performance</h3>
-      <p class="meta">McFadden pseudo-R² is shown separately from error metrics.</p>
+      <p class="meta">MAPE expresses absolute errors relative to observed trade volume. Near-zero volumes can dominate the average, and zero observations require special handling. Read MAPE alongside absolute error measures and the reported evaluation scope.</p>
       <div id="ppml-fit-cards" class="tf-spec-grid"></div>
       <div class="tf-filters">
         <label for="ppml-metric">Error metric:</label>
@@ -81,7 +91,7 @@
     <h2 id="ann-heading">Artificial Neural Network Performance</h2>
     <p id="ann-status" role="status" aria-live="polite">Loading ANN evaluation metrics…</p>
     <div id="ann-metrics"></div>
-    <aside class="tf-notice" id="ann-limitation"><strong>ANN evaluation</strong><p>ANN performance is presented using the evaluation metrics reported in the thesis.</p></aside>
+    <aside class="tf-notice" id="ann-limitation"><strong>ANN evaluation</strong><p>The ANN metrics reproduce the thesis-reported test results in Section 5.2.2 (body Figure 5-9, p. 101). The manuscript discusses both log and level evaluations. Metric-specific scales, exact test membership and row-level predictions could not be verified.</p></aside>
   </section>
   <section aria-labelledby="roles-heading">
     <h2 id="roles-heading">Model Roles in the Trade-Flow Framework</h2>
@@ -96,20 +106,22 @@
 <footer class="institutional-footer">
   <p class="footer-author">Bima Surya Wicaksana</p>
   <p class="footer-project">Master Thesis Research Dashboard · 2026</p>
+  <p class="footer-supervision">Supervised by Prof. Pierre Cariou</p>
   <div class="footer-institutions">
     <div class="footer-academic">
       <p class="footer-group-label">Academic Institution</p>
-      <img class="footer-logo footer-logo-academic" src="meta-image/kedge%20logo.png" alt="KEDGE Business School" width="1000" height="500">
+      <img class="footer-logo footer-logo-academic" src="meta-image/KEDGE%20logo.png" alt="KEDGE Business School" width="1000" height="500">
     </div>
     <div class="footer-sponsors">
-      <p class="footer-group-label">Sponsors</p>
+      <p class="footer-group-label">Educational &amp; Scholarship Support</p>
       <div class="footer-sponsor-logos">
-        <img class="footer-logo footer-logo-sponsor" src="meta-image/campus%20france%20logo.png" alt="Campus France" width="1000" height="500">
+        <img class="footer-logo footer-logo-sponsor" src="meta-image/Campus%20France%20logo.png" alt="Campus France" width="1000" height="500">
         <img class="footer-logo footer-logo-sponsor" src="meta-image/LPDP.png" alt="LPDP" width="1000" height="500">
       </div>
     </div>
   </div>
-  <p class="footer-disclaimer">Results are based on the defended master's thesis.<br>Forecast scenarios are conditional analytical stress tests<br>and should not be interpreted as probabilistic forecasts.</p>
+  <nav class="footer-links" aria-label="Research information"><a href="about_research.html">About the Research</a><a href="about_research.html#data-sources">Data Sources</a><a href="about_research.html#contact">Contact</a></nav>
+  <p class="footer-disclaimer">Based on the defended master’s thesis. Forecast scenarios are conditional stress tests.</p>
 </footer>
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
