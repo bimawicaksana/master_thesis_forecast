@@ -12,12 +12,18 @@
 <nav class="site-nav" aria-label="Primary navigation">
   <div class="nav-links">
     <a href="index.html">Home</a>
+    <details>
+      <summary>Data</summary>
+      <div class="data-nav-menu">
+        <a href="data_panel_overview.html">Bilateral Trade Panel</a>
+        <a href="data_dictionary.html">Data Dictionary</a>
+      </div>
+    </details>
     <a href="segmentation.html">Segmentation</a>
     <a href="transport_cost_model.html">Transport Cost</a>
     <a href="trade_flow_model.html">Trade Flow</a>
-    <a href="forecast_simulation.html">Forecast Simulation</a>
-    <a href="data_panel_overview.html">Data</a>
-    <a href="about_research.html" aria-current="page">About the Research</a>
+    <a href="forecast_simulation.html">Simulation</a>
+    <a href="about_research.html" aria-current="page">About</a>
   </div>
 </nav>
 <header class="about-hero"><h1>About the Research</h1><p>The thesis, its data sources, and how to contact the author.</p></header>
@@ -41,11 +47,48 @@
     <h2>Data Sources</h2>
     <p>The panel combines trade, shipping, agriculture and economic data.</p>
     <div class="about-grid">
-      <article class="source-card"><h3>UNCTAD</h3><p>International trade and maritime transport-related data.</p></article>
-      <article class="source-card"><h3>Food and Agriculture Organization of the United Nations (FAO)</h3><p>Agricultural production and food-system indicators.</p></article>
-      <article class="source-card"><h3>World Bank</h3><p>Macroeconomic and development indicators.</p></article>
-      <article class="source-card"><h3>International Monetary Fund (IMF)</h3><p>Macroeconomic reference data where used in the research framework.</p></article>
-      <article class="source-card"><h3>CEPII</h3><p>Bilateral gravity, geographic and institutional variables.</p></article>
+      <article class="source-card">
+        <h3>UNCTAD Trade-and-Transport Dataset</h3>
+        <p>Bilateral cereal trade volumes and values, maritime transport expenditure and transport work. The panel also uses UNCTAD country and product metadata.</p>
+        <p><a href="https://unctad.org/publication/trade-and-transport-dataset">Dataset documentation</a></p>
+        <p><a href="data_dictionary.html?source=unctad-trade" aria-label="View UNCTAD Trade-and-Transport Dataset variables in the data dictionary">View variables</a></p>
+      </article>
+      <article class="source-card">
+        <h3>UNCTAD Liner Shipping Bilateral Connectivity Index</h3>
+        <p>The LSBCI measures how well pairs of economies are connected by liner shipping services.</p>
+        <p><a href="https://unctad.org/topic/trade-analysis/data-statistics-and-trends">UNCTAD connectivity data</a></p>
+        <p><a href="data_dictionary.html?source=unctad-connectivity" aria-label="View UNCTAD Liner Shipping Bilateral Connectivity Index variables in the data dictionary">View variables</a></p>
+      </article>
+      <article class="source-card">
+        <h3>FAOSTAT Food Balance Sheets</h3>
+        <p>Production quantities and dietary energy supply. These also feed the derived production and food supply measures.</p>
+        <p><a href="https://www.fao.org/faostat/en/#data/FBS">FAOSTAT Food Balances</a></p>
+        <p><a href="data_dictionary.html?source=fao" aria-label="View FAOSTAT Food Balance Sheets variables in the data dictionary">View variables</a></p>
+      </article>
+      <article class="source-card">
+        <h3>World Bank World Development Indicators</h3>
+        <p>GDP and population for exporting and importing countries.</p>
+        <p><a href="https://databank.worldbank.org/source/world-development-indicators">World Development Indicators</a></p>
+        <p><a href="data_dictionary.html?source=world-bank" aria-label="View World Bank World Development Indicators variables in the data dictionary">View variables</a></p>
+      </article>
+      <article class="source-card">
+        <h3>CEPII Gravity Database</h3>
+        <p>Bilateral distance, shared borders and language, and trade agreement and membership indicators.</p>
+        <p><a href="https://www.cepii.fr/DATA_DOWNLOAD/gravity/legacy/202202/Gravity_documentation.pdf">Gravity documentation</a></p>
+        <p><a href="data_dictionary.html?source=cepii" aria-label="View CEPII Gravity Database variables in the data dictionary">View variables</a></p>
+      </article>
+      <article class="source-card">
+        <h3>Freightos Baltic Index (FBX)</h3>
+        <p>Container freight-rate proxy for the transport cost models. The exact construction of the annual series remains unverified.</p>
+        <p><a href="https://www.freightos.com/freight-resources/introducing-freightos-baltic-index/">Freightos index documentation</a></p>
+        <p><a href="data_dictionary.html?source=fbx" aria-label="View Freightos Baltic Index (FBX) variables in the data dictionary">View variables</a></p>
+      </article>
+      <article class="source-card">
+        <h3>Baltic Dry Index (BDI)</h3>
+        <p>Dry-bulk freight-market proxy for the transport cost models. The thesis credits Investing.com for the historical series.</p>
+        <p><a href="https://www.balticexchange.com/en/data-services/market-information0/dry-services.html">Baltic Exchange documentation</a></p>
+        <p><a href="data_dictionary.html?source=bdi" aria-label="View Baltic Dry Index (BDI) variables in the data dictionary">View variables</a></p>
+      </article>
     </div>
   </section>
   <section id="data-use" class="about-section">

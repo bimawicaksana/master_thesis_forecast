@@ -13,12 +13,18 @@
 <nav class="site-nav" aria-label="Primary navigation">
   <div class="nav-links">
     <a href="index.html">Home</a>
+    <details class="data-current">
+      <summary>Data</summary>
+      <div class="data-nav-menu">
+        <a href="data_panel_overview.html">Bilateral Trade Panel</a>
+        <a href="data_dictionary.html" aria-current="page">Data Dictionary</a>
+      </div>
+    </details>
     <a href="segmentation.html">Segmentation</a>
     <a href="transport_cost_model.html">Transport Cost</a>
     <a href="trade_flow_model.html">Trade Flow</a>
-    <a href="forecast_simulation.html">Forecast Simulation</a>
-    <a href="data_panel_overview.html" aria-current="page">Data</a>
-    <a href="about_research.html">About the Research</a>
+    <a href="forecast_simulation.html">Simulation</a>
+    <a href="about_research.html">About</a>
   </div>
 </nav>
 
@@ -51,7 +57,13 @@
 
   <section aria-labelledby="dictionary-heading">
     <h2 id="dictionary-heading">Variable definitions</h2>
-    <p>Search by variable name or keyword.</p>
+    <p>Filter by source or search by variable name or keyword. Variables with several sources can appear under more than one filter.</p>
+    <div class="dictionary-filters">
+      <label for="dictionarySource">Data source</label>
+      <select id="dictionarySource" disabled><option value="">All sources</option></select>
+      <button id="clearDictionaryFilters" type="button" disabled>Clear filters</button>
+    </div>
+    <p id="dictionaryMatches" role="status"></p>
     <p><a class="status" href="data/data_dictionary.csv" download>Download Data Dictionary (CSV)</a></p>
     <p id="dictionaryError" role="alert" hidden></p>
     <div class="placeholder">
@@ -59,6 +71,11 @@
         <thead><tr></tr></thead>
       </table>
     </div>
+  </section>
+  <section aria-labelledby="cereal-classification">
+    <h2 id="cereal-classification">Cereal commodity codes</h2>
+    <p>The dashboard uses shortened names for the eight four-digit Harmonized System headings in Chapter 10. Wheat includes meslin, and Other cereals includes buckwheat, millet and canary seeds. See the <a href="https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/32/10">official HS classification</a> for the full headings.</p>
+    <ul id="cerealCodes" class="cereal-codes"></ul>
   </section>
 </main>
 
@@ -86,63 +103,8 @@
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-<script>
-(function () {
-  const countElement = document.getElementById("variableCount");
-  const errorElement = document.getElementById("dictionaryError");
-
-  function showError(message) {
-    countElement.textContent = "Unavailable";
-    errorElement.textContent = message;
-    errorElement.hidden = false;
-  }
-
-  if (!window.Papa || !window.jQuery?.fn?.DataTable) {
-    showError("The interactive dictionary could not start. The CSV download is available above.");
-    return;
-  }
-
-  Papa.parse("data/data_dictionary.csv", {
-    download: true,
-    header: true,
-    skipEmptyLines: true,
-    complete: function (results) {
-      if (results.errors.length > 0) {
-        console.error("Data dictionary CSV parse errors:", results.errors);
-        showError("The data dictionary could not be parsed. Please try again later.");
-        return;
-      }
-
-      const data = results.data;
-      const fields = results.meta.fields;
-
-      if (!data || data.length === 0 || !fields || fields.length === 0) {
-        showError("The data dictionary is currently empty or unavailable.");
-        return;
-      }
-
-      const columns = fields.map(function (field) {
-        return { title: field, data: field, render: $.fn.dataTable.render.text() };
-      });
-
-      countElement.textContent = data.length.toLocaleString();
-
-      $("#dictionaryTable").DataTable({
-        data: data,
-        columns: columns,
-        scrollX: true,
-        paging: true,
-        pageLength: 25,
-        deferRender: true
-      });
-    },
-    error: function (error) {
-      console.error("Unable to load data dictionary CSV:", error);
-      showError("The data dictionary could not be loaded. Please try again later.");
-    }
-  });
-}());
-</script>
+<script src="js/cereal_products.js"></script>
+<script src="js/data_dictionary.js"></script>
 
 </body>
 </html>

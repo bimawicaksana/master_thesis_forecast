@@ -88,6 +88,10 @@
         data:key,title,defaultContent:"",
         render(value,type) {
           if (digits === undefined) {
+            if (key === "commodity" || key === "product_code") {
+              if (type === "display") return escape(CerealProducts.label(value));
+              return type === "filter" ? CerealProducts.label(value) : value;
+            }
             const text = key === "provenance" ? human(value) : value;
             return type === "display" ? escape(text) : text;
           }
@@ -140,10 +144,10 @@
       ["extreme_residuals","Extreme Residuals",0],["extreme_share","Extreme Share",2,"%"],["n_obs","N",0]
     ],[[0,"asc"]]);
     await Plotly.react("fe-chart",[{
-      type:"bar",x:ordered.map(r=>r.commodity),y:ordered.map(r=>numeric(r.r2)),marker:{color:"#1f4e79"},
-      customdata:ordered.map(r=>[format(r.n_obs,0),format(r.rmse,2),format(r.mape,2,"%"),format(r.extreme_share,2,"%")]),
-      hovertemplate:"Commodity: %{x}<br>R² (log): %{y:.3f}<br>N: %{customdata[0]}<br>RMSE (level): %{customdata[1]}<br>MAPE (level): %{customdata[2]}<br>Extreme Share (level): %{customdata[3]}<extra></extra>"
-    }],{...layout(),xaxis:{title:{text:"Commodity code"},type:"category",automargin:true},
+      type:"bar",x:ordered.map(r=>CerealProducts.names[r.commodity] || r.commodity),y:ordered.map(r=>numeric(r.r2)),marker:{color:"#1f4e79"},
+      customdata:ordered.map(r=>[format(r.n_obs,0),format(r.rmse,2),format(r.mape,2,"%"),format(r.extreme_share,2,"%"),escape(r.commodity)]),
+      hovertemplate:"Commodity: %{x} (%{customdata[4]})<br>R² (log): %{y:.3f}<br>N: %{customdata[0]}<br>RMSE (level): %{customdata[1]}<br>MAPE (level): %{customdata[2]}<br>Extreme Share (level): %{customdata[3]}<extra></extra>"
+    }],{...layout(),xaxis:{title:{text:"Commodity"},type:"category",automargin:true},
       yaxis:{title:{text:"R² — log target"},automargin:true}},config);
   }
   function machineLearning(rows) {
@@ -155,7 +159,7 @@
   async function predictions(rows) {
     const year=el("ann-year"),product=el("ann-product"),chart=el("ann-chart");
     for (const [select,key] of [[year,"year"],[product,"product_code"]]) {
-      unique(rows,key).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(v=>select.add(new Option(v,v)));
+      unique(rows,key).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(v=>select.add(new Option(key === "product_code" ? CerealProducts.label(v) : v,v)));
     }
     el("ann-metadata").textContent = "Evaluation data: full modelling sample.";
     const grid=table("ann-table",rows,[
@@ -185,8 +189,8 @@
       await Plotly.react(chart,[{
         type:"scattergl",mode:"markers",x,y,
         marker:{size:4,opacity:0.22,color:"#1f4e79"},
-        customdata:shown.map(r=>[escape(r.year),escape(r.origin_isocode),escape(r.destination_isocode),escape(r.product_code)]),
-        hovertemplate:"Year: %{customdata[0]}<br>Origin ISO: %{customdata[1]}<br>Destination ISO: %{customdata[2]}<br>Product Code: %{customdata[3]}<br>Actual Log Cost/Ton: %{x:.4f}<br>Predicted Log Cost/Ton: %{y:.4f}<extra></extra>"
+        customdata:shown.map(r=>[escape(r.year),escape(r.origin_isocode),escape(r.destination_isocode),escape(CerealProducts.label(r.product_code))]),
+        hovertemplate:"Year: %{customdata[0]}<br>Origin ISO: %{customdata[1]}<br>Destination ISO: %{customdata[2]}<br>Commodity: %{customdata[3]}<br>Actual Log Cost/Ton: %{x:.4f}<br>Predicted Log Cost/Ton: %{y:.4f}<extra></extra>"
       }],{...layout(),margin:{l:80,r:25,t:25,b:90},
         xaxis:{title:{text:"Actual log maritime transport<br>expenditure per ton"},range:[low,high],automargin:true},
         yaxis:{title:{text:"Predicted log maritime transport<br>expenditure per ton"},range:[low,high],scaleanchor:"x",scaleratio:1,automargin:true},

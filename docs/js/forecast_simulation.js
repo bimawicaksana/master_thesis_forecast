@@ -3,7 +3,6 @@
   'use strict';
   const el = id => document.getElementById('fc-' + id);
   const names = {black_sea:'Black Sea Conflict', el_nino:'El Niño', eu_ets:'EU Emissions Trading System'};
-  const productNames = {'1001':'Wheat','1005':'Maize','1006':'Rice'};
   const state = {scenario:'black_sea', data:{}, corridorIndex:new Map(), corridorLoading:false, table:null};
   const errorMessage = 'Forecast data could not be loaded for this section. Please refresh the page or check the data source.';
   const number = v => v !== null && v !== undefined && String(v).trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : null;
@@ -12,7 +11,7 @@
   const tonnes = v => number(v) === null ? 'Not reported' : new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(Number(v))+' t';
   const escape = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const parseArray = v => { const a=JSON.parse(v); if(!Array.isArray(a)) throw new Error('Expected scope array'); return a.map(String); };
-  const focusNames = a => a.map(c=>(productNames[c]||c)+' ('+c+')').join(' / ');
+  const focusNames = a => a.map(CerealProducts.label).join(' / ');
   const meta = () => state.data.metadata?.find(r=>r.scenario_id===state.scenario);
   const selected = key => state.data[key]?.filter(r=>r.scenario_id===state.scenario).slice().sort((a,b)=>Number(a.year)-Number(b.year));
   const configured = r => String(r.configured_pair).toLowerCase()==='true';
@@ -105,9 +104,9 @@
     await Plotly.react(el('products-chart'),[{
       type:'bar',x:rows.map(r=>r.product_label),y:rows.map(r=>Number(r.delta_trade_pct)),
       marker:{color:rows.map(r=>focus.includes(r.product_code)?'#1f77b4':'rgba(31,119,180,0.15)'),line:{color:'#1f77b4',width:1.5}},
-      customdata:rows.map(r=>[r.product_code,Number(r.baseline_trade_tons),Number(r.scenario_trade_tons),Number(r.scenario_trade_index),focus.includes(r.product_code)?'Featured product':'Other cereal product']),
-      hovertemplate:'%{x} (%{customdata[0]})<br>%{customdata[4]}<br>Baseline: %{customdata[1]:,.3f} t<br>Scenario: %{customdata[2]:,.3f} t<br>Scenario Index: %{customdata[3]:.2f}<br>Change from baseline: %{y:+.2f}%<extra></extra>'
-    }],{...layout(),margin:{l:65,r:20,t:20,b:160},xaxis:{tickvals:rows.map(r=>r.product_label),ticktext:rows.map(r=>r.product_code==='1008'?'Other cereals':escape(r.product_label.split(/ and meslin| \(corn\)/)[0])),tickangle:-90},yaxis:{title:'Change from baseline (%)',zeroline:true,zerolinewidth:2,zerolinecolor:'#777'},shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:0,y1:0,line:{color:'#777',width:1}}]},options);
+      customdata:rows.map(r=>[r.product_code,Number(r.baseline_trade_tons),Number(r.scenario_trade_tons),Number(r.scenario_trade_index),focus.includes(r.product_code)?'Featured product':'Other cereal product',escape(CerealProducts.names[r.product_code] || r.product_label)]),
+      hovertemplate:'%{customdata[5]} (%{customdata[0]})<br>%{customdata[4]}<br>Baseline: %{customdata[1]:,.3f} t<br>Scenario: %{customdata[2]:,.3f} t<br>Scenario Index: %{customdata[3]:.2f}<br>Change from baseline: %{y:+.2f}%<extra></extra>'
+    }],{...layout(),margin:{l:65,r:20,t:20,b:160},xaxis:{tickvals:rows.map(r=>r.product_label),ticktext:rows.map(r=>escape(CerealProducts.names[r.product_code] || r.product_label)),tickangle:-90},yaxis:{title:'Change from baseline (%)',zeroline:true,zerolinewidth:2,zerolinecolor:'#777'},shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:0,y1:0,line:{color:'#777',width:1}}]},options);
     status('products',names[state.scenario]+' in '+el('product-year').value);
   }
   async function renderCost() {

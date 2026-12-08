@@ -182,7 +182,8 @@ a {
   padding: 0 12px;
 }
 
-.nav-links a {
+.nav-links > a,
+.nav-links summary {
   padding: 14px 16px;
   color: #ffffff;
   font-size: 15px;
@@ -193,9 +194,41 @@ a {
 
 .nav-links a:hover,
 .nav-links a:focus-visible,
-.nav-links a[aria-current="page"] {
+.nav-links a[aria-current="page"],
+.nav-links summary:hover,
+.nav-links summary:focus-visible,
+.nav-links details[open] summary,
+.nav-links .data-current summary {
   background-color: var(--primary);
 }
+
+.nav-links details { position: relative; }
+.nav-links summary { cursor: pointer; }
+.data-nav-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: max-content;
+  background: var(--primary-dark);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .2);
+}
+.data-nav-menu a {
+  display: block;
+  padding: 10px 14px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.dictionary-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.dictionary-filters select,
+.dictionary-filters button { max-width: 100%; font: inherit; }
+.cereal-codes { columns: 12rem; }
 
 header {
   padding: 40px 20px;
@@ -348,8 +381,12 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .nav-links a {
-    flex: 1 1 33.333%;
+  .nav-links > a,
+  .nav-links > details { flex: 1 1 33.333%; }
+  .nav-links details { position: static; }
+
+  .nav-links > a,
+  .nav-links summary {
     padding: 11px 8px;
     font-size: 13px;
   }

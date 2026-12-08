@@ -12,12 +12,18 @@
 <nav class="site-nav" aria-label="Primary navigation">
   <div class="nav-links">
     <a href="index.html">Home</a>
+    <details>
+      <summary>Data</summary>
+      <div class="data-nav-menu">
+        <a href="data_panel_overview.html">Bilateral Trade Panel</a>
+        <a href="data_dictionary.html">Data Dictionary</a>
+      </div>
+    </details>
     <a href="segmentation.html">Segmentation</a>
     <a href="transport_cost_model.html" aria-current="page">Transport Cost</a>
     <a href="trade_flow_model.html">Trade Flow</a>
-    <a href="forecast_simulation.html">Forecast Simulation</a>
-    <a href="data_panel_overview.html">Data</a>
-    <a href="about_research.html">About the Research</a>
+    <a href="forecast_simulation.html">Simulation</a>
+    <a href="about_research.html">About</a>
   </div>
 </nav>
 <header>
@@ -62,7 +68,7 @@
     <div class="tc-panel">
       <h3>Fixed-Effect Model Fit by Commodity</h3>
       <p id="fe-metadata" class="meta"></p>
-      <div id="fe-chart" class="tc-chart" role="img" aria-label="Fixed-effect R squared by commodity code; equivalent values are in the table below"></div>
+      <div id="fe-chart" class="tc-chart" role="img" aria-label="Fixed-effect R squared by commodity; equivalent values are in the table below"></div>
       <h3>Commodity model detail</h3>
       <table id="fe-table" class="display" aria-label="Fixed-effect model metrics"><thead><tr></tr></thead></table>
     </div>
@@ -134,6 +140,7 @@
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="js/cereal_products.js"></script>
 <script src="js/transport_cost.js"></script>
 </body>
 </html>
