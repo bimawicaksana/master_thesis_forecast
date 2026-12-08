@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Future Forecast Simulation</title>
+  <title>Maritime trade scenarios</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
@@ -20,18 +20,18 @@
     <a href="about_research.html">About the Research</a>
   </div>
 </nav>
-<header><h1>Future Forecast Simulation</h1><p>Conditional scenario analysis of maritime cereal trade and transport-cost exposure under geopolitical, climatic and regulatory shocks.</p></header>
+<header><h1>Future Forecast Simulation</h1><p>Explore how geopolitical, climate and policy shocks could affect cereal shipments and shipping costs.</p></header>
 <main class="forecast">
   <span class="status">Scenario analysis</span>
-  <p class="meta">The simulations first apply scenario assumptions to the transport-cost model, then use the estimated cost per ton with the trade-flow inputs to simulate bilateral cereal volumes. Each result is conditional on the specified geopolitical, climatic or regulatory shock. See thesis Sections 3.9 and 5.3.1 for the simulation framework.</p>
+  <p class="meta">The simulations estimate how the selected shock changes shipping costs, then use those costs to estimate trade volumes between countries. See thesis Sections 3.9 and 5.3.1.</p>
   <aside class="fc-notice" aria-label="Scenario methodology">
-    <strong>Conditional scenario analysis</strong>
-    <p>Scenario results show conditional changes relative to their respective baseline assumptions. They are analytical stress tests rather than probabilistic forecasts of future outcomes.</p>
+    <strong>How to read the scenarios</strong>
+    <p>Each stress test shows what the model projects if the listed shocks occur. The results are measured against that case’s baseline and do not estimate how likely the shocks are.</p>
   </aside>
   <noscript><p class="fc-error">Enable JavaScript to load the scenario data, charts and tables.</p></noscript>
 
   <section aria-labelledby="fc-framework-heading">
-    <h2 id="fc-framework-heading">Scenario Framework</h2>
+    <h2 id="fc-framework-heading">Choose a scenario</h2>
     <div class="fc-filters fc-selector">
       <label for="fc-scenario">Scenario</label>
       <select id="fc-scenario"><option value="black_sea">Black Sea Conflict</option><option value="el_nino">El Niño</option><option value="eu_ets">EU Emissions Trading System</option></select>
@@ -41,41 +41,40 @@
     <div class="fc-panel">
       <h3>Scenario Assumptions</h3>
       <dl id="fc-shocks" class="fc-kpis"></dl>
-      <p class="meta">Percentages describe the scenario assumptions. Baseline-volume coverage refers to the wheat/maize corridor-selection basis across 2025–2030, not necessarily the dashboard product scope.</p>
+      <p class="meta">Baseline volume coverage shows the share of eligible wheat and maize trade on the selected routes in 2025–2030. The scope of the shock is described below.</p>
       <p id="fc-caveat" class="fc-notice">Scenario-specific scope caveats will appear here when the assumptions load.</p>
-      <p id="fc-interpretation" class="meta"></p>
     </div>
   </section>
 
   <section aria-labelledby="fc-trade-heading">
-    <h2 id="fc-trade-heading">Scenario Trade Outlook</h2>
-    <p class="meta">Same-year scenario baseline = 100. This is a conditional scenario comparison, not a ranking across cases.</p>
+    <h2 id="fc-trade-heading">Projected cereal trade by year</h2>
+    <p class="meta">Each year’s baseline is 100. An index of 95, for example, means the scenario projects 5% less trade than its baseline for that year.</p>
     <p id="fc-trade-status" role="status" aria-live="polite">Loading trade outlook…</p>
     <div class="fc-panel">
       <div id="fc-trade-chart" class="fc-chart" role="img" aria-label="Scenario trade volume index against baseline 100; values also appear in the table below"></div>
-      <div class="fc-table-scroll"><table id="fc-trade-table" class="fc-table"><caption>Trade outlook — selected scenario</caption><thead><tr><th>Year</th><th>Scenario Index</th><th>Change vs Baseline</th></tr></thead><tbody></tbody></table></div>
+      <div class="fc-table-scroll"><table id="fc-trade-table" class="fc-table"><caption>Annual trade index</caption><thead><tr><th>Year</th><th>Scenario Index</th><th>Change vs Baseline</th></tr></thead><tbody></tbody></table></div>
       <details><summary>Scenario-panel totals</summary>
         <p>Absolute baseline values reported in the thesis are shown separately from scenario-relative results.</p>
-        <div class="fc-table-scroll"><table id="fc-tonnes-table" class="fc-table"><caption>Technical detail — tonnes in the scenario panel</caption><thead><tr><th>Year</th><th>Baseline Trade Tons</th><th>Scenario Trade Tons</th></tr></thead><tbody></tbody></table></div>
+        <div class="fc-table-scroll"><table id="fc-tonnes-table" class="fc-table"><caption>Annual trade volumes in tonnes</caption><thead><tr><th>Year</th><th>Baseline Trade Tons</th><th>Scenario Trade Tons</th></tr></thead><tbody></tbody></table></div>
       </details>
       <p id="fc-trade-coverage" class="meta"></p>
     </div>
   </section>
 
   <section aria-labelledby="fc-products-heading">
-    <h2 id="fc-products-heading">Product-Level Trade Impact</h2>
-    <div class="fc-filters"><label for="fc-product-year">Product year</label><select id="fc-product-year"><option>2025</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option selected>2030</option></select></div>
-    <p id="fc-products-status" role="status" aria-live="polite">Loading product comparisons…</p>
+    <h2 id="fc-products-heading">Change in cereal trade by product</h2>
+    <div class="fc-filters"><label for="fc-product-year">Year</label><select id="fc-product-year"><option>2025</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option selected>2030</option></select></div>
+    <p id="fc-products-status" role="status" aria-live="polite">Loading trade by product…</p>
     <p id="fc-focus" class="meta"></p>
-    <p class="meta">All eight products are shown. Filled bars identify the declared dashboard focus; outlined bars show other products. Display focus does not change which products were affected in the simulation.</p>
-    <div class="fc-panel"><div id="fc-products-chart" class="fc-chart fc-products-chart" role="img" aria-label="Product trade changes for the selected scenario and year; filled bars indicate dashboard focus"></div></div>
-    <p class="meta">Product effects are dashboard aggregate-volume comparisons calculated as the ratio of scenario to baseline total tonnes. This differs from the mean-of-observation index used in some thesis figures.</p>
+    <p class="meta">The bars show how much more or less of each cereal the model projects compared with the same year’s baseline. Solid bars highlight the products featured in the case. Outlined bars can also reflect the shock.</p>
+    <div class="fc-panel"><div id="fc-products-chart" class="fc-chart fc-products-chart" role="img" aria-label="Percentage change in trade from the same-year baseline by cereal product. Solid bars mark the products featured in the case."></div></div>
+    <p class="meta">For each product, the chart compares total tonnes under the scenario with total tonnes in its baseline. Some thesis figures instead average the indices for individual observations.</p>
   </section>
 
   <section aria-labelledby="fc-cost-heading">
-    <h2 id="fc-cost-heading">Transport Cost Impact</h2>
-    <p class="meta"><strong>Scoped Transport Cost Index.</strong> Configured affected corridors only; approved dashboard focus products; finite positive transport costs; unweighted arithmetic mean. This is neither a global nor a trade-weighted freight-cost index.</p>
-    <p id="fc-cost-status" role="status" aria-live="polite">Loading scoped cost index…</p>
+    <h2 id="fc-cost-heading">Projected shipping costs</h2>
+    <p class="meta">The index compares average shipping cost per tonne on selected routes for the products listed below. Each observation with a finite, positive cost has equal weight. The same year’s baseline is 100.</p>
+    <p id="fc-cost-status" role="status" aria-live="polite">Loading the shipping cost index…</p>
     <p id="fc-cost-scope" class="meta"></p>
     <div class="fc-panel">
       <div id="fc-cost-chart" class="fc-chart" role="img" aria-label="Scoped transport cost index against baseline 100; values also appear in the table below"></div>
@@ -84,48 +83,46 @@
   </section>
 
   <section aria-labelledby="fc-corridors-heading">
-    <h2 id="fc-corridors-heading">Corridor Impacts</h2>
-    <p class="meta">Detailed corridor analysis contains approximately 91,000 aggregated records (32.2 MB) and is loaded on demand.</p>
-    <button id="fc-load-corridors" type="button">Load Corridor Analysis</button>
-    <p id="fc-corridors-status" role="status" aria-live="polite">Not loaded. No corridor data is downloaded until you choose to load it.</p>
+    <h2 id="fc-corridors-heading">Trade changes by route</h2>
+    <p class="meta">Load the route results to compare individual trade routes. The download is 32.2 MB.</p>
+    <button id="fc-load-corridors" type="button">Load route results</button>
+    <p id="fc-corridors-status" role="status" aria-live="polite"></p>
     <div id="fc-corridor-content" hidden>
       <div class="fc-filters">
         <label for="fc-corridor-scenario">Scenario</label><select id="fc-corridor-scenario"><option value="black_sea">Black Sea Conflict</option><option value="el_nino">El Niño</option><option value="eu_ets">EU Emissions Trading System</option></select>
         <label for="fc-corridor-year">Corridor year</label><select id="fc-corridor-year"><option>2025</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option selected>2030</option></select>
-        <label class="fc-checkbox"><input id="fc-configured-only" type="checkbox" checked> Configured Pairs Only</label>
+        <label class="fc-checkbox"><input id="fc-configured-only" type="checkbox" checked> Selected routes only</label>
       </div>
       <p class="meta">Scenario selection is shared with the rest of the page. Corridor metrics aggregate represented products and cannot be recomputed by product from this dashboard file.</p>
       <p id="fc-corridor-coverage" class="fc-notice"></p>
       <div class="fc-panel">
-        <h3>Most Affected Corridors</h3>
-        <p class="meta">Up to ten negative Mean Trade Changes, sorted ascending within the selected scenario, year and pair scope. These are not cross-scenario rankings.</p>
+        <h3>Largest average trade declines</h3>
+        <p class="meta">The chart shows up to ten routes with the largest declines for the selected scenario, year and route filter.</p>
         <p id="fc-ranking-note" role="status"></p>
         <div id="fc-corridor-chart" class="fc-chart fc-corridor-chart" role="img" aria-label="Top ten negative mean corridor trade changes; all filtered records are available in the table"></div>
       </div>
-      <p class="meta">Mean Trade Change is the arithmetic mean of observation-level percentage changes across represented products, using an equal-observation measure.</p>
-      <p class="meta">Aggregate Trade Delta compares summed scenario tonnes with summed baseline tonnes for the corridor and is a separate volume-based measure.</p>
+      <p class="meta">Mean trade change gives each product observation equal weight when averaging percentage changes on a route.</p>
+      <p class="meta">Change in total trade compares the sum of scenario tonnes with the sum of baseline tonnes on that route.</p>
       <div class="fc-panel"><table id="fc-corridor-table" class="display"><caption>Corridor detail — selected scenario, year and pair scope</caption><thead><tr></tr></thead></table></div>
     </div>
   </section>
 
   <section aria-labelledby="fc-context-heading">
-    <h2 id="fc-context-heading">Defended Thesis Baseline Context</h2>
-    <p id="fc-context-status" role="status" aria-live="polite">Loading separate thesis context…</p>
+    <h2 id="fc-context-heading">Baseline projections in the thesis</h2>
+    <p id="fc-context-status" role="status" aria-live="polite">Loading thesis projections…</p>
     <dl id="fc-baseline-context" class="fc-kpis"></dl>
     <p class="fc-notice">The 2030 scenario-panel baseline is approximately 68.8 million tonnes. The defended thesis reports a separate 2030 baseline of approximately 109 million tonnes in Section 5.3.2 (body Figure 5-13, p. 105). The scenario indices use the matching baseline from the scenario panel.</p>
-    <p class="meta">The two thesis-reported values are context only; intermediate years are not estimated here.</p>
   </section>
 
   <section aria-labelledby="fc-roles-heading">
-    <h2 id="fc-roles-heading">Model / Scenario Interpretation</h2>
+    <h2 id="fc-roles-heading">The three case studies</h2>
     <div class="fc-role-grid">
-      <article class="fc-panel"><h3>Black Sea Conflict</h3><p>Conditional geopolitical, supply and maritime shock affecting UKR/RUS, with a wheat/maize focus and approximately 85% of eligible baseline volume selected.</p></article>
-      <article class="fc-panel"><h3>El Niño</h3><p>Climate / production-led case for ARG/AUS. This scenario includes transport shocks as specified in the thesis results table; methodology text also describes logistics as broadly intact.</p></article>
-      <article class="fc-panel"><h3>EU Emissions Trading System</h3><p>Policy / maritime-cost case on EU-linked corridors with a +12% freight shock. Intended, configured and implemented product scopes differ.</p></article>
+      <article class="fc-panel"><h3>Black Sea Conflict</h3><p>The case considers disruptions to supply and shipping from Ukraine and Russia. The selected routes cover about 85% of eligible baseline wheat and maize trade.</p></article>
+      <article class="fc-panel"><h3>El Niño</h3><p>The case examines production shocks in Argentina and Australia. It also applies transport shocks listed in the thesis results table, although the methods describe logistics as broadly intact.</p></article>
+      <article class="fc-panel"><h3>EU Emissions Trading System</h3><p>The case applies a 12% freight increase on selected EU-linked routes. The products featured in the thesis, used to select routes and affected by the shock differ.</p></article>
     </div>
     <details class="fc-panel"><summary>Methodological notes</summary>
       <ol>
-        <li>Scenario results are conditional stress tests, not probabilistic predictions.</li>
         <li>Each scenario uses its own baseline. Absolute baseline values reported in the thesis are shown separately and do not underpin these scenario indices.</li>
         <li>Annual and product totals aggregate the forecast panel as supplied, including repeated records and records with incomplete country identifiers. They are panel summaries, not a deduplicated census of world trade.</li>
         <li>Corridor views use complete, unique year/origin/destination/product identities. Exclusion from pairing does not imply those records must be excluded from every aggregate. Some country-code/label mappings require review; interpret country labels alongside their ISO codes.</li>
@@ -133,7 +130,6 @@
         <li>The cost index is scoped and unweighted, with a fixed product scope. It is not a global or trade-weighted index.</li>
         <li>Thesis Section 5.3.4 and body Figure 5-22 (p. 111) describe the intended case assumptions and product focus. EU ETS intended wheat/maize/rice; selection used wheat/maize; the transport shock applies to all eight cereal products on the selected corridors.</li>
         <li>El Niño follows the results-table assumptions including transport shocks, while methodology text describes logistics as broadly intact. This contradiction is not resolved here.</li>
-        <li>Importer cost-burden analysis is deferred pending denominator and sample validation. No importer exposure, FOB burden or food-security burden score is presented.</li>
       </ol>
     </details>
   </section>
@@ -156,7 +152,7 @@
     </div>
   </div>
   <nav class="footer-links" aria-label="Research information"><a href="about_research.html">About the Research</a><a href="about_research.html#data-sources">Data Sources</a><a href="about_research.html#contact">Contact</a></nav>
-  <p class="footer-disclaimer">Based on the defended master’s thesis. Forecast scenarios are conditional stress tests.</p>
+  <p class="footer-disclaimer">Based on the defended master’s thesis.</p>
 </footer>
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>

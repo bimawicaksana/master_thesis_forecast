@@ -31,13 +31,14 @@
 <main>
 
   <section>
-    <h2>Research Objective</h2>
-    <p>The thesis identifies food-security-relevant commodities and trade corridors, compares gravity-based and machine-learning approaches to forecasting bilateral shipping costs and trade volumes, and uses conditional scenarios to examine exposure across countries and corridors. It also examines whether food-system indicators and nonlinear methods improve predictive performance. The dashboard’s published panel covers eight cereal product categories from 2016 to 2021 (thesis Section 1.3 and Table 3-1).</p>
-    <p><strong>Main research question (dashboard paraphrase of thesis Section 1.2).</strong> How can maritime transport markets for critical agricultural commodities be forecast to support food-security analysis?</p>
+    <h2>Maritime cereal trade and food security</h2>
+    <p>How can forecasts of maritime trade and shipping costs for essential food commodities inform food-security analysis?</p>
+    <p>The thesis examines eight cereal product groups using a bilateral panel for 2016–2021. It identifies important trade routes, compares gravity models and machine learning for forecasting shipping costs and trade volumes, and examines whether food supply and demand indicators and nonlinear methods improve those forecasts. The scenarios show how specified shocks could affect countries and trade routes.</p>
+    <p class="meta">Research question paraphrased from thesis Section 1.2. See Section 1.3 and Table 3-1 for the objectives and data.</p>
   </section>
 
   <section>
-    <h2>Dashboards</h2>
+    <h2>Explore the research</h2>
     <div class="card-grid">
 
       <a class="card" href="segmentation.html">
@@ -71,8 +72,7 @@
       <a class="card" href="data_panel_overview.html">
         <h3>Bilateral Panel Dataset</h3>
         <p>
-          Origin–destination–product–year panel including maritime trade volumes, transport costs,
-          connectivity indicators, and macroeconomic controls.
+          Trade volumes, shipping costs, connectivity and economic indicators by exporter, importer, cereal product and year.
         </p>
       </a>
 
@@ -88,7 +88,7 @@
   </section>
 
   <section>
-    <h2>How the Modules Fit Together</h2>
+    <h2>From historical trade to future scenarios</h2>
     <p>Historical segmentation describes importer exposure and corridor characteristics (thesis Section 3.4 and Chapter 4). The models estimate maritime costs and trade volumes using bilateral gravity, freight-market and food-system inputs as appropriate (Sections 3.6–3.7). In the implemented simulation, the transport-cost ANN estimates expenditure per tonne under each set of inputs. Those estimates feed the trade-flow ANN. The dashboard compares the projected volumes with the matching baseline (Sections 3.9 and 5.3.1).</p>
   </section>
 
@@ -112,7 +112,7 @@
     </div>
   </div>
   <nav class="footer-links" aria-label="Research information"><a href="about_research.html">About the Research</a><a href="about_research.html#data-sources">Data Sources</a><a href="about_research.html#contact">Contact</a></nav>
-  <p class="footer-disclaimer">Based on the defended master’s thesis. Forecast scenarios are conditional stress tests.</p>
+  <p class="footer-disclaimer">Based on the defended master’s thesis.</p>
 </footer>
 
 </body>

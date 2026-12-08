@@ -8,11 +8,11 @@
   const escape = value => String(value ?? "").replace(/[&<>"']/g,
     c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const labels = {
-    in_sample:"In-sample", held_out_random_test:"Held-out random test",
-    in_sample_all_data:"In-sample / all-data fitted",
-    defended_thesis_reported:"Thesis-reported results",
+    in_sample:"Model fit", held_out_random_test:"Test set results",
+    in_sample_all_data:"Model fit",
+    defended_thesis_reported:"Defended thesis",
     artifact_validated:"Model results",
-    reported_not_recovered_from_model_artifact:"Thesis-reported results",
+    reported_not_recovered_from_model_artifact:"Defended thesis",
     log_cost_for_r2_rmse_mape:"Log cost for R², RMSE and MAPE",
     level_cost:"Level maritime transport expenditure per ton",
     log:"Log maritime transport expenditure per ton",
@@ -64,7 +64,7 @@
         const provenance = document.createElement("span"); provenance.className = "tc-badge";
         provenance.textContent = human(row.provenance); card.append(provenance);
       }
-      paragraph(card,"Evaluation scope: " + human(row.evaluation_scope));
+      if (id !== "ml-cards") paragraph(card, "Evaluation data: " + human(row.evaluation_scope));
       paragraph(card,"Metric scale: " + human(row.metric_scale));
       paragraph(card,"Target: " + human(row.target));
       const list = document.createElement("dl"); list.className = "tc-metrics";
@@ -110,18 +110,18 @@
     select.replaceChildren(...unique(rows,"model").map(model => new Option(model,model)));
     const grid=table("coefficient-table",rows,[
       ["model","Model"],["variable","Variable"],["coefficient","Coefficient",6],
-      ["p_value","p-value",3],["provenance","Result basis"]
+      ["p_value","p-value",3],["provenance","Source"]
     ],[]);
     async function update() {
       const shown=rows.filter(r => r.model===select.value);
       grid.clear().rows.add(shown).draw();
       el("coefficient-provenance").textContent = "Scope: " + unique(shown,"evaluation_scope").map(human).join("; ") +
-        ". Reported values reproduce the results presented in the defended thesis.";
+        ". Source: thesis Table 5-1.";
       await Plotly.react("coefficient-chart",[{
         type:"bar",orientation:"h",x:shown.map(r=>numeric(r.coefficient)),y:shown.map(r=>r.variable),
         marker:{color:"#1f4e79"},
         customdata:shown.map(r=>[escape(r.model),escape(r.variable),format(r.coefficient,6),format(r.p_value,3),escape(human(r.provenance))]),
-        hovertemplate:"Model: %{customdata[0]}<br>Variable: %{customdata[1]}<br>Coefficient: %{customdata[2]}<br>p-value: %{customdata[3]}<br>Result basis: %{customdata[4]}<extra></extra>"
+        hovertemplate:"Model: %{customdata[0]}<br>Variable: %{customdata[1]}<br>Coefficient: %{customdata[2]}<br>p-value: %{customdata[3]}<br>Source: %{customdata[4]}<extra></extra>"
       }],{...layout(),margin:{l:135,r:25,t:25,b:65},
         xaxis:{title:{text:"Coefficient"},zeroline:true,zerolinecolor:"#63758a",automargin:true},
         yaxis:{type:"category",autorange:"reversed",automargin:true}
@@ -132,7 +132,7 @@
   }
   async function fixedEffects(rows) {
     const ordered=[...rows].sort((a,b)=>a.commodity.localeCompare(b.commodity,undefined,{numeric:true}));
-    el("fe-metadata").textContent = "Evaluation scope: " + unique(rows,"evaluation_scope").map(human).join("; ") +
+    el("fe-metadata").textContent = "Evaluation data: " + unique(rows,"evaluation_scope").map(human).join("; ") +
       ". Scale: " + unique(rows,"target_scale").map(human).join("; ") +
       ". Extreme threshold: " + unique(rows,"extreme_threshold").join("; ") + ". Ordered by commodity code.";
     table("fe-table",ordered,[
@@ -157,11 +157,10 @@
     for (const [select,key] of [[year,"year"],[product,"product_code"]]) {
       unique(rows,key).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(v=>select.add(new Option(v,v)));
     }
-    el("ann-metadata").textContent = "Evaluation scope: " + unique(rows,"evaluation_scope").map(human).join("; ") +
-      ". Target: log maritime transport expenditure per ton.";
+    el("ann-metadata").textContent = "Evaluation data: full modelling sample.";
     const grid=table("ann-table",rows,[
       ["year","Year"],["origin_isocode","Origin"],["destination_isocode","Destination"],["product_code","Product"],
-      ["actual_log_cost_per_ton","Actual Log Cost/Ton",4],["predicted_log_cost_per_ton","Predicted Log Cost/Ton",4]
+      ["actual_log_cost_per_ton","Observed log cost per tonne",4],["predicted_log_cost_per_ton","Estimated log cost per tonne",4]
     ],[[0,"asc"]]);
     const reference=(low,high)=>({type:"line",xref:"x",yref:"y",x0:low,y0:low,x1:high,y1:high,
       layer:"below",line:{color:"#65758a",width:1.5,dash:"dash"}});
@@ -181,7 +180,7 @@
       if(!Number.isFinite(low)) {low=0;high=1;}
       const padding=(high-low||1)*0.06; low-=padding;high+=padding;
       el("ann-count").textContent = format(shown.length,0) + " of " + format(rows.length,0) +
-        " fitted observations selected; " + format(complete,0) + " have finite chart coordinates. Model metric cards remain fixed." +
+        " modelling observations selected. " + format(complete,0) + " have both values needed for the chart." +
         (!shown.length ? " No observations match these filters." : "");
       await Plotly.react(chart,[{
         type:"scattergl",mode:"markers",x,y,

@@ -25,38 +25,38 @@
   <p>Gravity-based econometric and machine-learning models for analysing and predicting bilateral maritime transport costs for cereal commodities.</p>
 </header>
 <main class="transport-cost">
-  <p class="meta">Pooled OLS and Gamma GLM provide global structural benchmarks; fixed-effect models capture commodity and country-level heterogeneity. Ridge provides a regularized predictive benchmark. ANN captures nonlinear relationships and was retained in the thesis forecasting framework. Evaluation samples and target scales differ across these model families. The estimated bulk-share feature uses product eligibility and trade volume to proxy bulk orientation. It does not record how shipments were carried (thesis Section 4.3).</p>
+  <p class="meta">The models estimate shipping costs for cereal trade between countries. Pooled models describe relationships across all commodities, and fixed effects account for differences across commodities and countries. The thesis uses a neural network to forecast costs. Estimated bulk share uses product eligibility and trade volume as a proxy for bulk shipping. Actual shipment mode is a separate measure (thesis Section 4.3).</p>
   <aside class="tc-notice" aria-label="Methodology">
     <strong>Research methodology</strong>
-    <p>Results are based on the defended master’s thesis. Model evaluation scopes and target scales differ across methods and should be interpreted accordingly.</p>
+    <p>The models differ in how they measure costs and which observations they use for evaluation.</p>
     <p>The dashboard models use <strong>maritime transport expenditure per tonne</strong> in levels or logs. Expenditure per tonne-kilometre additionally accounts for distance and is a distinct source measure. The pooled specification in thesis Section 5.1.1.1 uses per-tonne-kilometre wording. The dashboard labels follow the implemented target. See Sections 3.6 and 5.1 for the thesis framework.</p>
   </aside>
   <noscript><p class="tc-error">Enable JavaScript to load the model evidence and interactive charts.</p></noscript>
 
   <section aria-labelledby="pooled-heading">
-    <h2 id="pooled-heading">Pooled Econometric Benchmarks</h2>
-    <p class="meta">The pooled specifications estimate average structural relationships across the transport-cost sample. OLS models the log-transformed cost target, while the Gamma GLM models the positive level cost using a log link. Their error metrics therefore should not be interpreted as directly comparable on a common numerical scale.</p>
+    <h2 id="pooled-heading">Pooled transport cost models</h2>
+    <p class="meta">OLS models the logarithm of costs. The Gamma generalised linear model (GLM) models positive costs on their original scale using a log link. Compare error measures only when they use the same scale.</p>
     <p id="pooled-status" role="status" aria-live="polite">Loading pooled metrics…</p>
     <div id="pooled-cards" class="tc-card-grid"></div>
     <div class="tc-panel" aria-labelledby="coeff-heading">
       <h3 id="coeff-heading">Pooled coefficients</h3>
-      <p class="tc-notice">Reported coefficient values reproduce thesis Table 5-1, including the identical displayed OLS and Gamma GLM coefficients.</p>
+      <p class="tc-notice">The coefficients come from thesis Table 5-1, which lists the same values for OLS and Gamma GLM.</p>
       <p id="coeff-status" role="status" aria-live="polite">Loading coefficients…</p>
       <div class="tc-filters">
-        <label for="coefficient-model">Model:</label>
+        <label for="coefficient-model">Model</label>
         <select id="coefficient-model" disabled><option value="OLS">OLS</option><option value="GLM">GLM</option></select>
       </div>
       <p id="coefficient-provenance" class="meta"></p>
       <div id="coefficient-chart" class="tc-chart" role="img" aria-label="Pooled coefficients; equivalent values are in the table below"></div>
       <h3>Coefficient detail</h3>
-      <p class="meta">Variable identifiers are retained from the research output. Unreported p-values are shown as “Not reported”; no significance categories are inferred.</p>
+      <p class="meta">The table uses the original variable names. “Not reported” means a p-value was unavailable, so no significance label is assigned.</p>
       <table id="coefficient-table" class="display" aria-label="Pooled coefficient values"><thead><tr></tr></thead></table>
     </div>
   </section>
 
   <section aria-labelledby="fe-heading">
     <h2 id="fe-heading">Commodity Fixed-Effect Models</h2>
-    <p class="meta">Fixed-effect specifications capture structural heterogeneity across commodities and trading countries. Model fit is evaluated within each commodity-specific estimation sample.</p>
+    <p class="meta">Fixed effects account for differences across commodities and trading countries. Each commodity’s fit is measured on its own estimation sample.</p>
     <p class="tc-notice">R² uses log maritime transport expenditure per ton. RMSE, MAPE, bias and extreme errors use level expenditure per ton. Bias = predicted − actual. Extreme error threshold: relative level error &gt; 2.0.</p>
     <p id="fe-status" role="status" aria-live="polite">Loading fixed-effect metrics…</p>
     <div class="tc-panel">
@@ -69,32 +69,33 @@
   </section>
 
   <section aria-labelledby="ml-heading">
-    <h2 id="ml-heading">Machine-Learning Evaluation</h2>
-    <p class="tc-notice">Ridge and ANN metrics are shown for descriptive reference but were generated under different evaluation scopes. Ridge uses a random held-out set. The ANN metrics describe fit on the full sample used for training. The evaluation design supports only descriptive comparison of the reported metrics. Thesis Section 5.1.2 discusses held-out testing for the ANN. The preserved dashboard ANN artifact supports an in-sample fitted evaluation.</p>
-    <p id="ml-status" role="status" aria-live="polite">Loading machine-learning metrics…</p>
+    <h2 id="ml-heading">Ridge and neural network results</h2>
+    <p class="meta">The neural network (ANN) results describe model fit over the full modelling sample. The ridge results measure performance on a randomly selected test set kept separate from training.</p>
+    <p id="ml-status" role="status" aria-live="polite">Loading model results…</p>
     <div id="ml-cards" class="tc-card-grid"></div>
+    <p class="meta">Thesis Section 5.1.2 discusses held-out testing for the ANN. The ANN results shown here describe fit over the full modelling sample, so the two sets of scores do not establish which model predicts new observations better.</p>
   </section>
 
   <section aria-labelledby="ann-heading">
-    <h2 id="ann-heading">ANN Fitted vs Observed Transport Cost</h2>
-    <p class="meta"><span class="tc-badge">In-sample / all-data fitted</span> These are in-sample fitted results, not held-out test predictions. Axes show log maritime transport expenditure per ton. Filters change the displayed observations only; model metrics remain unchanged.</p>
-    <p id="ann-status" role="status" aria-live="polite">Loading ANN fitted observations…</p>
+    <h2 id="ann-heading">ANN Estimates vs Observed Transport Costs</h2>
+    <p class="meta">This chart compares the neural network’s estimates with observed costs across the full modelling sample. Both axes show the logarithm of shipping cost per tonne. The filters change which observations you see. The scores above still refer to their respective evaluation samples.</p>
+    <p id="ann-status" role="status" aria-live="polite">Loading ANN estimates…</p>
     <div class="tc-filters">
-      <label for="ann-year">Year:</label>
+      <label for="ann-year">Year</label>
       <select id="ann-year" disabled><option value="">All Years</option></select>
-      <label for="ann-product">Product:</label>
+      <label for="ann-product">Product</label>
       <select id="ann-product" disabled><option value="">All Products</option></select>
     </div>
     <p id="ann-count" class="meta" aria-live="polite"></p>
     <div class="tc-panel">
-      <h3>Fitted and observed values</h3>
-      <p class="meta">The dashed reference line is y = x, not an estimated regression line. Hover for observation details; drag to zoom and double-click to reset.</p>
-      <div id="ann-chart" class="tc-chart tc-ann-chart" role="img" aria-label="ANN fitted versus observed log maritime transport expenditure per ton; equivalent values are in the table below"></div>
+      <h3>Estimated and observed costs</h3>
+      <p class="meta">On the dashed line, estimated and observed costs are equal. Hover for details. Drag to zoom and double-click to reset.</p>
+      <div id="ann-chart" class="tc-chart tc-ann-chart" role="img" aria-label="ANN estimates and observed log shipping costs per tonne across the modelling sample; equivalent values are in the table below"></div>
       <details><summary>Evaluation details</summary><p id="ann-metadata"></p></details>
     </div>
     <div class="tc-panel">
-      <h3>ANN fitted observation detail</h3>
-      <table id="ann-table" class="display" aria-label="ANN fitted observations"><thead><tr></tr></thead></table>
+      <h3>Observed costs and ANN estimates</h3>
+      <table id="ann-table" class="display" aria-label="Observed costs and ANN estimates"><thead><tr></tr></thead></table>
     </div>
   </section>
 
@@ -106,7 +107,7 @@
       <article class="tc-panel"><h3>Ridge Regression</h3><p>Regularized predictive benchmark</p></article>
       <article class="tc-panel"><h3>ANN</h3><p>Nonlinear model retained for forward transport-cost forecasting in the thesis</p></article>
     </div>
-    <p class="meta">Results are based on the defended thesis. Evaluation designs differ across model families, so model roles should be interpreted together with their stated sample and scale.</p>
+    <p class="meta">See thesis Section 5.1 for the role of each model in the forecasting framework.</p>
   </section>
 </main>
 <footer class="institutional-footer">
@@ -127,7 +128,7 @@
     </div>
   </div>
   <nav class="footer-links" aria-label="Research information"><a href="about_research.html">About the Research</a><a href="about_research.html#data-sources">Data Sources</a><a href="about_research.html#contact">Contact</a></nav>
-  <p class="footer-disclaimer">Based on the defended master’s thesis. Forecast scenarios are conditional stress tests.</p>
+  <p class="footer-disclaimer">Based on the defended master’s thesis.</p>
 </footer>
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>

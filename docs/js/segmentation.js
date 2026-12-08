@@ -95,9 +95,9 @@
       const shown = select.value ? rows.filter(r => r.destination_region === select.value) : rows;
       grid.clear().rows.add(shown).draw();
       const plotted = shown.filter(r => number(r.cost_intensity_country) !== null && number(r.food_import_gap_ratio) !== null).length;
-      el("country-coverage").textContent = format(shown.length) + " countries selected; " + format(plotted) +
-        " have both coordinates. " + format(shown.length-plotted) +
-        " remain in the table and counts but cannot be plotted. Countries with either indicator unavailable should not be interpreted as reliably classified; counts retain the reported segment labels. Summary cards cover the full dataset.";
+      el("country-coverage").textContent = format(shown.length) + " countries selected. " + format(plotted) +
+        " have both indicators. " + format(shown.length-plotted) +
+        " appear only in the table and counts. The summary cards cover all regions.";
       el("country-thresholds").textContent = "Global " + years(rows) + " thresholds: cost intensity " +
         format(cost,4) + "; food import gap " + format(gap,4) +
         ". These stay fixed for every region." + (cost === null || gap === null ? " A threshold is unavailable; its reference line is not shown." : "");
@@ -124,7 +124,7 @@
     select.addEventListener("change",() => update().catch(e => error("country",e)));
     el("country-message").textContent = "";
   }
-  const hover = "<b>%{customdata[0]} → %{customdata[1]}</b><br>Opportunity Rank: %{customdata[2]}<br>Opportunity Score: %{customdata[3]:.4f}<br>Maritime Volume: %{customdata[4]:,.2f} tonnes<br>Avg Transport Cost / ton: %{customdata[5]:.2f}<br>LSBCI: %{customdata[6]:.3f}<br>Global Tonnage Rank: %{customdata[7]}<extra></extra>";
+  const hover = "<b>%{customdata[0]} → %{customdata[1]}</b><br>Opportunity Rank: %{customdata[2]}<br>Opportunity Score: %{customdata[3]:.4f}<br>Maritime Volume: %{customdata[4]:,.2f} tonnes<br>Shipping cost per tonne: %{customdata[5]:.2f}<br>LSBCI: %{customdata[6]:.3f}<br>Global Tonnage Rank: %{customdata[7]}<extra></extra>";
   const details = r => [escape(r.origin_label),escape(r.destination_label),number(r.opportunity_rank),number(r.opportunity_score),
     number(r.corridor_seamodes_tons),number(r.avg_transport_cost_per_ton_seamodes),number(r.lsbci),number(r.global_corridor_tonnage_rank)];
   async function corridors(rows) {
@@ -148,7 +148,7 @@
       // Sort a copy for visual order only; the stored ranks and source rows are unchanged.
       const bars = [...shown].sort((a,b) => Number(b.opportunity_score)-Number(a.opportunity_score));
       grid.clear().rows.add(shown).draw();
-      el("corridor-coverage").textContent = format(shown.length) + " corridors selected by reported opportunity rank. Summary cards cover the full dataset.";
+      el("corridor-coverage").textContent = format(shown.length) + " corridors shown. The summary cards cover all corridors.";
       const pageSize = 30, slider = el("bar-window");
       slider.max = String(Math.max(0,bars.length-pageSize)); slider.value = "0";
       slider.disabled = bars.length <= pageSize;

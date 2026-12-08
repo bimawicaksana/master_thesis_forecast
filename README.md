@@ -30,9 +30,9 @@ The public panel contains 62,606 observations dated 2016–2021. It combines UNC
 ## Interpretation and reproducibility
 
 - Only 30 of 166 countries have finite values for both 2021 segmentation indicators. The original output includes classifications for incomplete records. Treat incomplete indicators as unavailable evidence.
-- Transport-cost results use different target scales and evaluation designs. Ridge was evaluated on held-out observations, while the published ANN results describe in-sample fit. The pooled OLS and Gamma GLM coefficients reproduce identical displayed values in the thesis.
+- Transport-cost results use different target scales and evaluation designs. Ridge was evaluated on held-out observations, while the published ANN results describe model fit over the full modelling sample. The pooled OLS and Gamma GLM coefficients reproduce identical displayed values in the thesis.
 - Trade-flow OLS adjusted R² and PPML McFadden pseudo-R² measure different aspects of fit. Sparse volumes limit the interpretation of MAPE. ANN metrics are thesis-reported, with exact historical test membership and row-level predictions unavailable in the recovered artifacts.
-- Forecast scenarios are conditional stress tests. The 2030 scenario-panel baseline is approximately 68.8 Mt, and the thesis reports a separate 2030 baseline of approximately 109 Mt. Each scenario comparison uses its matching baseline. The dashboard documents implemented shock scope and aggregation choices.
+- Forecast scenarios are conditional stress tests. The 2030 scenario-panel baseline is approximately 68.8 Mt, and the thesis reports a separate 2030 baseline of approximately 109 Mt. Each scenario comparison uses its matching baseline. The dashboard documents implemented shock scope and aggregation choices. Importer cost-burden measures are excluded pending validation of the denominator and sample.
 - The static site can be served over HTTP from `docs/`. It reads published CSVs and uses browser libraries loaded from CDNs. The notebooks document substantial parts of the research workflow. A raw-data rebuild also requires prepared source extracts, upstream database tables, mapping workbooks and intermediate files. Some fitted model objects and original evaluation artifacts could not be recovered.
 
 ## Citation and contact

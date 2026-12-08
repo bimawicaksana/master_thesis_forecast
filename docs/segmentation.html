@@ -20,17 +20,17 @@
     <a href="about_research.html">About the Research</a>
   </div>
 </nav>
-<header><h1>Trade &amp; Risk Segmentation</h1><p>Country exposure and strategic maritime trade corridors</p></header>
+<header><h1>Trade &amp; Risk Segmentation</h1><p>Food supply, shipping costs and cereal trade routes in 2021</p></header>
 <main class="segmentation">
   <noscript><p class="seg-error">Enable JavaScript to explore the segmentation datasets.</p></noscript>
   <section aria-labelledby="country-heading">
-    <h2 id="country-heading">Country Exposure Segmentation — Importer Perspective</h2>
-    <p class="meta">The food import gap is the shortfall of domestic production relative to food supply, both expressed in daily calories and compared at the product level, then averaged across the importer’s panel observations. It measures a production shortfall relative to a food-supply proxy. Observed import dependency instead concerns actual imports or their share of supply. Transport cost intensity is the importer’s tonnage-weighted average of maritime transport expenditure relative to FOB trade value. Each indicator is compared with its stored global median for 2021. Values above the median are classified as high.</p>
+    <h2 id="country-heading">Importer exposure in 2021</h2>
+    <p class="meta">Two indicators describe importer exposure. The food import gap compares domestic production with a proxy for food supply in daily calories, by product and then averaged across the importer’s observations. Observed import dependency is a separate measure based on actual imports. Transport cost intensity is the ratio of maritime shipping costs to free-on-board (FOB) trade value, averaged for each importer using tonnes as weights. Values above the global median for 2021 are classified as high.</p>
     <p id="country-message" role="status" aria-live="polite">Loading country data…</p>
-    <p class="meta">The thesis describes the country framework in Sections 3.4.3 and 4.3 and reports segmentation results in Table 4-2. Only 30 of 166 countries in the dashboard export have finite values for both indicators. Reported segment counts include incomplete observations. A low-risk label on an incomplete record does not establish low exposure.</p>
+    <p class="meta">Only 30 of 166 countries have usable values for both indicators. Countries with incomplete data still appear in the counts and table, where their risk labels should be read with caution. See thesis Sections 3.4.3 and 4.3 and Table 4-2.</p>
     <dl id="country-kpis" class="seg-kpis" aria-label="Full country dataset summary"></dl>
     <div class="seg-filter">
-      <label for="region-filter">Region:</label>
+      <label for="region-filter">Region</label>
       <select id="region-filter" disabled><option value="">All Regions</option></select>
     </div>
     <p id="country-coverage" class="meta" aria-live="polite"></p>
@@ -51,13 +51,13 @@
     </div>
   </section>
   <section aria-labelledby="corridor-heading">
-    <h2 id="corridor-heading">Strategic Maritime Trade Corridor Ranking</h2>
-    <p class="meta">This analysis ranks bilateral maritime cereal corridors using a precomputed opportunity score combining trade volume, transport cost conditions, and liner shipping connectivity. The ranking is intended to identify strategically significant maritime trade lanes within the 2021 cereal trade network.</p>
+    <h2 id="corridor-heading">Cereal trade corridors in 2021</h2>
+    <p class="meta">The Opportunity Score ranks routes by their combination of high trade volumes, lower shipping costs and stronger liner connections.</p>
     <p id="corridor-message" role="status" aria-live="polite">Loading corridor data…</p>
-    <p class="meta">For 2021 observations with positive maritime tonnage and all three inputs, the Opportunity Score multiplies min–max-scaled tonnage, one minus min–max-scaled expenditure per ton, and min–max-scaled liner shipping connectivity (LSBCI). Observation scores are averaged within each corridor using maritime tonnage as weights. The ranking describes observed corridor structure. It provides no estimate of future growth or profitability. Section 3.4.4 and Equation 3-2 describe the composite at corridor level. The steps above describe the dashboard export implementation. See Section 4.4 and Table 4-4 for the thesis results.</p>
+    <p class="meta">For 2021 observations with positive maritime tonnage and all three inputs, the Opportunity Score multiplies min–max-scaled tonnage, one minus min–max-scaled expenditure per ton, and min–max-scaled liner shipping connectivity (LSBCI). Observation scores are averaged within each corridor using maritime tonnage as weights. The ranking describes observed corridor structure. Use it to describe the 2021 trade network. It does not estimate future growth or profitability. The dashboard calculation above uses observation-level scores before averaging them by corridor. See thesis Section 3.4.4 and Equation 3-2 for the corridor-level formulation, and Section 4.4 and Table 4-4 for results.</p>
     <dl id="corridor-kpis" class="seg-kpis" aria-label="Full corridor dataset summary"></dl>
     <div class="seg-filter">
-      <label for="top-filter">Show:</label>
+      <label for="top-filter">Corridors</label>
       <select id="top-filter" disabled>
         <option value="10">Top 10</option><option value="30" selected>Top 30</option>
         <option value="50">Top 50</option><option value="all">All Corridors</option>
@@ -66,7 +66,7 @@
     <p id="corridor-coverage" class="meta" aria-live="polite"></p>
     <div class="seg-panel">
       <h3>Corridors by opportunity score</h3>
-      <p class="meta">Selection uses the reported opportunity rank. Bars are displayed from highest to lowest score. Dark blue indicates highlighted top corridors.</p>
+      <p class="meta">The bars run from highest to lowest Opportunity Score. Dark blue marks the top corridors.</p>
       <div id="bar-window-control" hidden>
         <label for="bar-window" id="bar-window-label">Bar chart view</label>
         <input type="range" id="bar-window" min="0" max="0" step="1" value="0">
@@ -103,7 +103,7 @@
     </div>
   </div>
   <nav class="footer-links" aria-label="Research information"><a href="about_research.html">About the Research</a><a href="about_research.html#data-sources">Data Sources</a><a href="about_research.html#contact">Contact</a></nav>
-  <p class="footer-disclaimer">Based on the defended master’s thesis. Forecast scenarios are conditional stress tests.</p>
+  <p class="footer-disclaimer">Based on the defended master’s thesis.</p>
 </footer>
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
