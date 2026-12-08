@@ -35,7 +35,27 @@
     <p>Each stress test shows what the model projects if the listed shocks occur. The results are measured against that case’s baseline and do not estimate how likely the shocks are.</p>
   </aside>
   <noscript><p class="fc-error">Enable JavaScript to load the scenario data, charts and tables.</p></noscript>
-
+  
+  <section aria-labelledby="fc-roles-heading">
+    <h2 id="fc-roles-heading">The Examined case studies</h2>
+    <div class="fc-role-grid">
+      <article class="fc-panel"><h3>Black Sea Conflict</h3><p>The case considers disruptions to supply and shipping from Ukraine and Russia. The selected routes cover about 85% of eligible baseline wheat and maize trade.</p></article>
+      <article class="fc-panel"><h3>El Niño</h3><p>The case examines production shocks in Argentina and Australia. It also applies transport shocks listed in the thesis results table, although the methods describe logistics as broadly intact.</p></article>
+      <article class="fc-panel"><h3>EU Emissions Trading System</h3><p>The case applies a 12% freight increase on selected EU-linked routes. The products featured in the thesis, used to select routes and affected by the shock differ.</p></article>
+    </div>
+    <details class="fc-panel"><summary>Methodological notes</summary>
+      <ol>
+        <li>Each scenario uses its own baseline. Absolute baseline values reported in the thesis are shown separately and do not underpin these scenario indices.</li>
+        <li>Annual and product totals aggregate the forecast panel as supplied, including repeated records and records with incomplete country identifiers. They are panel summaries, not a deduplicated census of world trade.</li>
+        <li>Corridor views use complete, unique year/origin/destination/product identities. Exclusion from pairing does not imply those records must be excluded from every aggregate. Some country-code/label mappings require review; interpret country labels alongside their ISO codes.</li>
+        <li>The product aggregate-volume metric differs from the historical arithmetic mean of observation-level indices.</li>
+        <li>The cost index is scoped and unweighted, with a fixed product scope. It is not a global or trade-weighted index.</li>
+        <li>Thesis Section 5.3.4 and body Figure 5-22 (p. 111) describe the intended case assumptions and product focus. EU ETS intended wheat/maize/rice; selection used wheat/maize; the transport shock applies to all eight cereal products on the selected corridors.</li>
+        <li>El Niño follows the results-table assumptions including transport shocks, while methodology text describes logistics as broadly intact. This contradiction is not resolved here.</li>
+      </ol>
+    </details>
+  </section>
+  
   <section aria-labelledby="fc-framework-heading">
     <h2 id="fc-framework-heading">Choose a scenario</h2>
     <div class="fc-filters fc-selector">
@@ -120,25 +140,6 @@
     <p class="fc-notice">The 2030 scenario-panel baseline is approximately 68.8 million tonnes. The defended thesis reports a separate 2030 baseline of approximately 109 million tonnes in Section 5.3.2 (body Figure 5-13, p. 105). The scenario indices use the matching baseline from the scenario panel.</p>
   </section>
 
-  <section aria-labelledby="fc-roles-heading">
-    <h2 id="fc-roles-heading">The three case studies</h2>
-    <div class="fc-role-grid">
-      <article class="fc-panel"><h3>Black Sea Conflict</h3><p>The case considers disruptions to supply and shipping from Ukraine and Russia. The selected routes cover about 85% of eligible baseline wheat and maize trade.</p></article>
-      <article class="fc-panel"><h3>El Niño</h3><p>The case examines production shocks in Argentina and Australia. It also applies transport shocks listed in the thesis results table, although the methods describe logistics as broadly intact.</p></article>
-      <article class="fc-panel"><h3>EU Emissions Trading System</h3><p>The case applies a 12% freight increase on selected EU-linked routes. The products featured in the thesis, used to select routes and affected by the shock differ.</p></article>
-    </div>
-    <details class="fc-panel"><summary>Methodological notes</summary>
-      <ol>
-        <li>Each scenario uses its own baseline. Absolute baseline values reported in the thesis are shown separately and do not underpin these scenario indices.</li>
-        <li>Annual and product totals aggregate the forecast panel as supplied, including repeated records and records with incomplete country identifiers. They are panel summaries, not a deduplicated census of world trade.</li>
-        <li>Corridor views use complete, unique year/origin/destination/product identities. Exclusion from pairing does not imply those records must be excluded from every aggregate. Some country-code/label mappings require review; interpret country labels alongside their ISO codes.</li>
-        <li>The product aggregate-volume metric differs from the historical arithmetic mean of observation-level indices.</li>
-        <li>The cost index is scoped and unweighted, with a fixed product scope. It is not a global or trade-weighted index.</li>
-        <li>Thesis Section 5.3.4 and body Figure 5-22 (p. 111) describe the intended case assumptions and product focus. EU ETS intended wheat/maize/rice; selection used wheat/maize; the transport shock applies to all eight cereal products on the selected corridors.</li>
-        <li>El Niño follows the results-table assumptions including transport shocks, while methodology text describes logistics as broadly intact. This contradiction is not resolved here.</li>
-      </ol>
-    </details>
-  </section>
 </main>
 <footer class="institutional-footer">
   <p class="footer-author">Bima Surya Wicaksana</p>
