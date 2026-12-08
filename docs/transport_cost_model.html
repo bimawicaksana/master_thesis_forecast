@@ -6,6 +6,8 @@
   <title>Maritime Transport Cost Modelling</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/page_outline.css">
+  <script src="js/page_outline.js" defer></script>
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 </head>
 <body>
@@ -30,7 +32,7 @@
   <h1>Maritime Transport Cost Modelling</h1>
   <p>Gravity-based econometric and machine-learning models for analysing and predicting bilateral maritime transport costs for cereal commodities.</p>
 </header>
-<main class="transport-cost">
+<main class="transport-cost" data-page-outline>
   <p class="meta">The models estimate shipping costs for cereal trade between countries. Pooled models describe relationships across all commodities, and fixed effects account for differences across commodities and countries. The thesis uses a neural network to forecast costs. Estimated bulk share uses product eligibility and trade volume as a proxy for bulk shipping. Actual shipment mode is a separate measure (thesis Section 4.3).</p>
   <aside class="tc-notice" aria-label="Methodology">
     <strong>Research methodology</strong>
@@ -45,7 +47,7 @@
     <p id="pooled-status" role="status" aria-live="polite">Loading pooled metrics…</p>
     <div id="pooled-cards" class="tc-card-grid"></div>
     <div class="tc-panel" aria-labelledby="coeff-heading">
-      <h3 id="coeff-heading">Pooled coefficients</h3>
+      <h3 id="coeff-heading" data-outline-entry>Pooled coefficients</h3>
       <p class="tc-notice">The coefficients come from thesis Table 5-1, which lists the same values for OLS and Gamma GLM.</p>
       <p id="coeff-status" role="status" aria-live="polite">Loading coefficients…</p>
       <div class="tc-filters">

@@ -6,6 +6,8 @@
   <title>Trade &amp; Risk Segmentation</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/page_outline.css">
+  <script src="js/page_outline.js" defer></script>
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 </head>
 <body>
@@ -27,7 +29,7 @@
   </div>
 </nav>
 <header><h1>Trade &amp; Risk Segmentation</h1><p>Food supply, shipping costs and cereal trade routes in 2021</p></header>
-<main class="segmentation">
+<main class="segmentation" data-page-outline>
   <noscript><p class="seg-error">Enable JavaScript to explore the segmentation datasets.</p></noscript>
   <section aria-labelledby="country-heading">
     <h2 id="country-heading">Importer exposure in 2021</h2>
@@ -41,7 +43,7 @@
     </div>
     <p id="country-coverage" class="meta" aria-live="polite"></p>
     <div class="seg-panel">
-      <h3>Country exposure quadrants</h3>
+      <h3 id="country-exposure-quadrants" data-outline-entry>Country exposure quadrants</h3>
       <p id="country-thresholds" class="meta"></p>
       <ul class="seg-legend" aria-label="Reported quadrant classifications">
         <li class="seg-q1">Q1 — Critical Exposure</li>
@@ -71,7 +73,7 @@
     </div>
     <p id="corridor-coverage" class="meta" aria-live="polite"></p>
     <div class="seg-panel">
-      <h3>Corridors by opportunity score</h3>
+      <h3 id="corridor-opportunity-score" data-outline-entry>Corridors by opportunity score</h3>
       <p class="meta">The bars run from highest to lowest Opportunity Score. Dark blue marks the top corridors.</p>
       <div id="bar-window-control" hidden>
         <label for="bar-window" id="bar-window-label">Bar chart view</label>
@@ -81,12 +83,12 @@
       <div id="corridor-bar" role="img" aria-label="Opportunity score bar chart; equivalent values are in the corridor table below"></div>
     </div>
     <div class="seg-panel">
-      <h3>Maritime volume and transport cost</h3>
+      <h3 id="corridor-volume-and-cost" data-outline-entry>Maritime volume and transport cost</h3>
       <p class="meta">Marker colour represents the opportunity score. Hover for corridor details; use the chart controls to zoom and reset the view.</p>
       <div id="corridor-scatter" class="seg-chart" role="img" aria-label="Corridor volume versus cost scatter plot; equivalent values are in the corridor table below"></div>
     </div>
     <div class="seg-panel">
-      <h3>Corridor detail</h3>
+      <h3 id="corridor-detail" data-outline-entry>Corridor detail</h3>
       <table id="corridor-table" class="display" aria-label="Maritime corridor ranking data"><thead><tr></tr></thead></table>
     </div>
   </section>

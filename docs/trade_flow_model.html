@@ -6,6 +6,8 @@
   <title>Maritime Trade Flow Modelling</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/page_outline.css">
+  <script src="js/page_outline.js" defer></script>
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 </head>
 <body>
@@ -27,7 +29,7 @@
   </div>
 </nav>
 <header><h1>Maritime Trade Flow Modelling</h1><p>Gravity-based econometric and machine-learning models for bilateral maritime cereal trade volumes.</p></header>
-<main class="trade-flow">
+<main class="trade-flow" data-page-outline>
   <p class="meta">The models relate cereal trade between countries to shipping costs, market size and other trade factors. The thesis uses a neural network to forecast volumes. The gravity models below show how fit and coefficients vary by specification.</p>
   <aside class="tf-notice" aria-label="Methodology">
     <strong>Research methodology</strong>
@@ -51,13 +53,13 @@
     <p class="meta">Ordinary adjusted R² describes fit for the OLS log-volume outcome while accounting for the number of predictors. McFadden pseudo-R² compares the fitted PPML likelihood with a reference likelihood. The two describe different aspects of fit.</p>
     <p id="metrics-status" role="status" aria-live="polite">Loading econometric metrics…</p>
     <div class="tf-panel">
-      <h3>OLS Adjusted R² by Specification</h3>
+      <h3 id="ols-adjusted-r2" data-outline-entry>OLS Adjusted R² by Specification</h3>
 
       <p id="ols-metadata" class="tf-metadata"></p>
       <div id="ols-chart" class="tf-chart" role="img" aria-label="OLS adjusted R squared by specification; equivalent values are in the metrics table"></div>
     </div>
     <div class="tf-panel">
-      <h3>PPML fit and errors</h3>
+      <h3 id="ppml-fit-and-errors" data-outline-entry>PPML fit and errors</h3>
       <p class="meta">Mean absolute percentage error (MAPE) measures how far estimates are from observed volumes in percentage terms. Very small volumes can dominate the average. Zero volumes require special handling, so check the absolute errors and which observations were scored as well.</p>
       <div id="ppml-fit-cards" class="tf-spec-grid"></div>
       <div class="tf-filters">
@@ -84,11 +86,11 @@
     <p id="coefficient-count" class="meta" aria-live="polite"></p>
     <p id="coefficient-metadata" class="tf-metadata"></p>
     <div id="coefficient-chart-panel" class="tf-panel">
-      <h3>Structural coefficients</h3>
+      <h3 id="structural-coefficient" data-outline-entry>Structural coefficients</h3>
       <div id="tf-coefficient-chart" class="tf-chart" role="img" aria-label="Structural coefficients with a zero reference line; equivalent values are in the coefficient table"></div>
     </div>
     <div class="tf-panel">
-      <h3>Coefficient detail</h3>
+      <h3 id="coefficient-detail" data-outline-entry>Coefficient detail</h3>
       <p class="meta">Choose a model, specification and term type to see its coefficients. Fixed effects appear in the table. The chart shows structural terms.</p>
       <table id="tf-coefficient-table" class="display" aria-label="Econometric coefficient data"><thead><tr></tr></thead></table>
     </div>

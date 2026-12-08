@@ -7,6 +7,8 @@
   <title>About the Research | Maritime Cereal Trade Research Dashboard</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/page_outline.css">
+  <script src="js/page_outline.js" defer></script>
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary navigation">
@@ -27,8 +29,8 @@
   </div>
 </nav>
 <header class="about-hero"><h1>About the Research</h1><p>The thesis, its data sources, and how to contact the author.</p></header>
-<main class="about-research">
-  <section id="research-context" class="about-section">
+<main class="about-research" data-page-outline="selected">
+  <section id="research-context" data-outline-entry class="about-section">
     <h2>Research Context</h2>
     <p>This dashboard accompanies the master’s thesis <cite>Segmentation and Forecasting of Maritime Cereal Trade for Food Security: A Bilateral Gravity–Machine Learning Framework</cite>.</p>
     <p>The research was conducted by Bima Surya Wicaksana within the Master International Trade &amp; Logistics programme at KEDGE Business School, supervised by Prof. Pierre Cariou. It was presented and defended as part of the programme's degree requirements in 2026.</p>
@@ -43,7 +45,7 @@
     <h2>What the dashboard covers</h2>
     <p>The dashboard follows eight cereal product groups from observed trade patterns to modelled trade and shipping costs. The scenarios examine how disruptions could affect trade routes and food supply.</p>
   </section>
-  <section id="data-sources" class="about-section">
+  <section id="data-sources" data-outline-entry class="about-section">
     <h2>Data Sources</h2>
     <p>The panel combines trade, shipping, agriculture and economic data.</p>
     <div class="about-grid">
@@ -95,7 +97,7 @@
     <h2>Data Use &amp; Attribution</h2>
     <p>The author prepared the panel and calculated the indicators from institutional data. For original data and their terms of use, consult the source providers.</p>
   </section>
-  <section id="methods" class="about-section">
+  <section id="methods" data-outline-entry class="about-section">
     <h2>Research Approach</h2>
     <p>The research combines gravity-based econometric methods and machine-learning approaches to analyse maritime cereal trade, transport costs and future scenario exposure.</p>
     <p>Historical segmentation describes importer exposure and trade routes. The models compare gravity-based estimates with machine-learning approaches. In the scenarios, estimated shipping costs feed into the trade-volume model.</p>
@@ -135,19 +137,19 @@
     </div>
     <p>The acknowledgement of these organizations does not imply institutional endorsement of the dashboard's analyses, simulations or conclusions.</p>
   </section>
-  <section id="full-research" class="about-section">
+  <section id="full-research" data-outline-entry class="about-section">
     <h2>Data, code and manuscript enquiries</h2>
     <p>The dashboard publishes selected results and provides a downloadable <a href="data_panel_overview.html">processed bilateral panel</a> and <a href="data_dictionary.html">data dictionary</a>. The <a href="https://github.com/bimawicaksana/master_thesis_forecast">research repository</a> includes notebooks, simulation code, processed data and a guide to the inputs needed to reproduce the models.</p>
     <p>For questions about the manuscript, methods or collaboration, <a href="#contact">contact the author</a>.</p>
   </section>
-  <section id="contact" class="about-section contact-block">
+  <section id="contact" data-outline-entry class="about-section contact-block">
     <h2>Contact</h2>
     <p><strong>Bima Surya Wicaksana</strong></p>
     <p class="about-label">Email</p>
     <p class="contact-placeholder">bimasurya.wicaksana@kedgebs.com</p>
     <!-- Development placeholder: replace only with the author's approved public contact. -->
   </section>
-  <section id="citation" class="about-section">
+  <section id="citation" data-outline-entry class="about-section">
     <h2>Suggested Citation</h2>
     <p class="citation-block">Wicaksana, B. S. (2026). <cite>Segmentation and Forecasting of Maritime Cereal Trade for Food Security: A Bilateral Gravity–Machine Learning Framework.</cite> Master's Thesis, KEDGE Business School.</p>
     <p>When referencing dashboard-specific visualisations, please indicate that they are derived from the author's master's-thesis research dashboard.</p>

@@ -1,0 +1,143 @@
+main[data-page-outline] :is(h2[id], h3[id], section[id]) {
+  scroll-margin-top: calc(var(--page-nav-height, 52px) + 16px);
+}
+
+.page-outline-rail {
+  display: none;
+}
+
+.page-outline-compact {
+  margin: 0 0 22px;
+  padding: 10px 0;
+  border-block: 1px solid var(--border);
+}
+
+.page-outline-compact summary {
+  color: var(--primary-dark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page-outline-title {
+  margin: 0 0 8px 10px;
+  color: var(--primary-dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.page-outline-list,
+.page-outline-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-outline-list {
+  border-inline-start: 1px solid var(--border);
+}
+
+.page-outline-compact .page-outline-list {
+  margin-top: 8px;
+}
+
+.page-outline-list a {
+  display: block;
+  margin-inline-start: -1px;
+  padding: 6px 6px 6px 8px;
+  border-inline-start: 2px solid transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.page-outline-list ul a {
+  padding-inline-start: 20px;
+}
+
+.page-outline-list a:hover {
+  text-decoration: underline;
+}
+
+.page-outline-list a:focus-visible,
+.page-outline-compact summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.page-outline-list a[aria-current="location"] {
+  border-inline-start-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.page-outline-label {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.page-outline-tooltip {
+  position: fixed;
+  z-index: 1001;
+  max-width: min(20rem, calc(100vw - 16px));
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  main[data-page-outline] :is(h2[id], h3[id], section[id]) {
+    scroll-margin-top: calc(var(--page-nav-height, 125px) + 16px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .page-outline-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1100px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .page-outline-layout:has(> .about-research) {
+    grid-template-columns: minmax(0, 1fr) 1000px minmax(0, 1fr);
+  }
+
+  .page-outline-layout > main {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .page-outline-rail {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--page-nav-height, 52px) + 16px);
+    width: 144px;
+    max-height: calc(100vh - var(--page-nav-height, 52px) - 32px);
+    margin: 40px 0 0 -6px;
+    overflow-y: auto;
+  }
+
+  .page-outline-rail .page-outline-label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .page-outline-compact {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(main[data-page-outline]) {
+    scroll-behavior: auto;
+  }
+}
